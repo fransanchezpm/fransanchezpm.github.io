@@ -27,7 +27,7 @@ a{color:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 
 /* Nav */
-header.top{position:sticky;top:0;z-index:20;background:rgba(246,247,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:20;background:#071322;border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:28px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:-.01em}
 .brand img{width:26px;height:auto}
@@ -174,7 +174,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 @media(max-width:480px){.facts dd{font-size:15px}.facts{gap:16px}}
 :root{--max:1300px;--paper:#f5f7fa;--navy:#0a1a2c;--teal:#086c61;--mint:#68f2cf;--ink:#071322}
 html{scroll-padding-top:90px}
-header.top{background:#071322f5;color:white;border-color:#ffffff20}
+header.top{background:#071322;color:white;border-color:#ffffff20}
 .top:after{content:'';position:absolute;bottom:0;height:2px;background:var(--mint);width:100%;transform-origin:left;transform:scaleX(var(--read,0))}
 .brand img{filter:brightness(0) invert(1)}
 .nav ul a,.lang button{color:#d7e3ef}
@@ -183,7 +183,7 @@ header.top{background:#071322f5;color:white;border-color:#ffffff20}
 .lang button[aria-pressed=true]{color:var(--ink);background:var(--mint)}
 .hero{background:radial-gradient(ellipse at 82% 34%,#123b49,transparent 48%),linear-gradient(115deg,#071322,#0b2037);color:white;padding:0}
 .split{display:grid;grid-template-columns:1.13fr 1fr;gap:6%;align-items:center;padding:clamp(54px,6vw,90px) 0}
-.intro,#scenario,.rise,.proj details[open] .body{animation:rise .65s ease-out backwards}
+.intro,#scenario,.proj details[open] .body{animation:rise .65s ease-out backwards}
 @keyframes rise{from{opacity:0;transform:translateY(15px)}}
 .hello,.cap,.block .sec:before{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}
 .hello{margin-bottom:20px;display:flex;align-items:center;gap:12px}
@@ -291,6 +291,8 @@ main{counter-reset:section}
 .stack div:nth-child(3) h3:before{content:'✦'}
 @media(max-width:620px){#dock{right:7px;bottom:7px;font-size:12px;padding:8px 10px}.nav ul.expanded{gap:2px}}
 @media(min-width:1081px) and (max-width:1180px){.nav ul{gap:12px}.nav ul a{font-size:14px}}
+@media(max-width:540px){.numbers div:first-child b{white-space:normal;line-height:1.15}}
+@media(min-width:821px){.numbers b[data-i18n=saving]{font-size:clamp(22px,2.4vw,32px)}}
 </style>
 <link rel="canonical" href="https://fransanchezpm.github.io/">
 <meta property="og:url" content="https://fransanchezpm.github.io/">
@@ -352,7 +354,7 @@ main{counter-reset:section}
       <small data-i18n="fiction">Datos ficticios · Días laborables</small><a class="try" href="#lab" data-i18n="tryLab">Probar los cinco escenarios ↘</a>
     </div>
     </div><div class="numbers">
-          <div><b>−95%</b><span data-i18n="n4">Tiempo semanal dedicado a replanificar.</span></div>
+          <div><b data-i18n="saving">95 % menos</b><span data-i18n="n4">de tiempo semanal dedicado a replanificar.</span></div>
           <div><b>9/9</b><span data-i18n="n1">Coordiné a cinco organizaciones y entregamos los nueve paquetes de trabajo de BlueSIM en plazo.</span></div>
           <div><b>100 %</b><span data-i18n="n2">Cumplimos todos los hitos del proyecto de Airbus que gestioné en Test Means.</span></div>
           <div><b data-i18n="n3v">1 canal</b><span data-i18n="n3">Centralicé en Jira las peticiones de cinco departamentos para evaluar su impacto antes de cambiar prioridades.</span></div>
@@ -567,7 +569,7 @@ st1d:"I introduced a process for urgent requests. Before work is interrupted, th
 st2:"Innovation and client projects<span>Mar 2025 – Dec 2025</span>",
 st2a:"I coordinated five organizations on BlueSIM (PERTE Naval). Despite partner delays and scope changes, we delivered all nine work packages on time. I prepared technical and financial reports for the ministry.",
 st2b:"I managed an Airbus project in Test Means where the team met 100% of milestones.",
-n1:"I coordinated five organizations to deliver all nine BlueSIM work packages on time.",n2:"We met every milestone on the Airbus project I managed in Test Means.",n3v:"1 channel",n3:"I brought requests across five departments into one Jira workflow so we could assess the impact before changing priorities.",n4:"Weekly time spent rescheduling.",
+n1:"I coordinated five organizations to deliver all nine BlueSIM work packages on time.",n2:"We met every milestone on the Airbus project I managed in Test Means.",n3v:"1 channel",n3:"I brought requests across five departments into one Jira workflow so we could assess the impact before changing priorities.",saving:"95% less",n4:"time spent rescheduling each week.",
 proj_t:"Case studies",pr1s:"EU-funded AI R&D, 2025",
 pr1a:"A synthetic training platform for autonomous marine vehicles: realistic, traceable datasets to train Deep Learning and Deep Reinforcement Learning algorithms.",
 pr1b:"When partner deliveries slipped and scope changed, I coordinated milestones across five organizations and prepared technical and financial reports for the ministry. We delivered all nine work packages on time.",
@@ -653,7 +655,11 @@ function setLang(l){
  renderGantt();drawLab();
 }
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
-let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(renderGantt,150)});
+let rz,previousWidth=innerWidth;
+addEventListener('resize',()=>{
+ if(previousWidth===innerWidth)return;
+ previousWidth=innerWidth;clearTimeout(rz);rz=setTimeout(renderGantt,150);
+});
 let init="es";try{init=localStorage.getItem("lang")||((navigator.language||"es").startsWith("es")?"es":"en")}catch(e){}
 const el=id=>document.getElementById(id);
 let eventIndex=0,mitigated=false;
@@ -705,21 +711,39 @@ function theme(dark){
 try{theme(localStorage.getItem('fsp-theme')==='dark')}catch{theme(false)}
 el('theme').onclick=()=>{let d=!document.documentElement.classList.contains('dark');theme(d);try{localStorage.setItem('fsp-theme',d?'dark':'light')}catch{}};
 const anchors=[...document.querySelectorAll('#destinations a')];
-function checkPosition(){
- let active=anchors.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.38).pop();
- const end=el('contacto').getBoundingClientRect().top<innerHeight;
- if(end) active=anchors.at(-1);
- anchors.forEach(a=>a===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
- el('dock').hidden=(el('lab').getBoundingClientRect().top<innerHeight&&el('lab').getBoundingClientRect().bottom>0)||scrollY<innerHeight*.7||end;
+const sections=anchors.map(a=>document.querySelector(a.hash));
+const dock=el('dock'),header=document.querySelector('.top');
+let dirty=true,frame=0,offsets=[],labBottom,maxScroll,selected,read;
+function updatePosition(){
+ frame=0;
+ const y=scrollY,h=innerHeight;
+ if(dirty){
+  offsets=sections.map(section=>section.getBoundingClientRect().top+y);
+  labBottom=el('lab').getBoundingClientRect().bottom+y;
+  maxScroll=document.documentElement.scrollHeight-h;
+  dirty=false;
+ }
+ const end=offsets.at(-1)<y+h;
+ let active;
+ offsets.forEach((top,i)=>{if(top<y+h*.38)active=anchors[i]});
+ if(end)active=anchors.at(-1);
+ const hidden=(offsets[sections.indexOf(el('lab'))]<y+h&&labBottom>y)||y<h*.7||end;
+ const fraction=maxScroll>0?Math.max(0,Math.min(1,y/maxScroll)).toFixed(4):'0';
+ if(active!==selected){
+  selected?.removeAttribute('aria-current');
+  active?.setAttribute('aria-current','location');
+  selected=active;
+ }
+ if(dock.hidden!==hidden)dock.hidden=hidden;
+ if(read!==fraction){header.style.setProperty('--read',fraction);read=fraction}
 }
-addEventListener('scroll',checkPosition,{passive:true});addEventListener('resize',checkPosition);checkPosition();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const target=document.querySelector('.numbers b');
- const count=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){
- count.disconnect();let start=performance.now();function step(now){let x=Math.min(1,(now-start)/850);target.textContent='−'+Math.round(95*(1-(1-x)**3))+'%';if(x<1)requestAnimationFrame(step)}requestAnimationFrame(step);
- }});count.observe(target);
-}
-
+function queuePosition(){if(!frame)frame=requestAnimationFrame(updatePosition)}
+function measure(){dirty=true;queuePosition()}
+addEventListener('scroll',queuePosition,{passive:true});
+addEventListener('resize',measure);
+const layoutObserver=new ResizeObserver(measure);
+document.querySelectorAll('main,main section,header.top').forEach(section=>layoutObserver.observe(section));
+document.fonts.ready.then(measure);
 setLang(init);
 const menu=document.querySelector('#menu'), links=document.querySelector('#destinations');
 function toggleMenu(open){
@@ -731,18 +755,7 @@ menu.onclick=()=>toggleMenu(!links.classList.contains('expanded'));
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('expanded')){toggleMenu(false);menu.focus()}});
 
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
- const seen=new IntersectionObserver(items=>items.forEach(item=>{
-   if(item.isIntersecting){item.target.classList.add('rise');seen.unobserve(item.target)}
- }));
- document.querySelectorAll('.block,.plan,.numbers').forEach(el=>seen.observe(el));
-}
-function progress(){
- const max=document.documentElement.scrollHeight-innerHeight;
- document.querySelector('.top').style.setProperty('--read',max?scrollY/max:0);
-}
-addEventListener('scroll',progress,{passive:true});
-progress();
+updatePosition();
 </script>
 </body>
 </html>
