@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fran Sánchez Peña · Project Manager & Scrum Master</title>
-<meta name="description" content="Project Manager y Scrum Master en Málaga. Gestión de carteras de ingeniería, proyectos con financiación europea e IA aplicada a la gestión.">
+<title>Fran Sánchez Peña · Technical Project Manager</title>
+<meta name="description" content="Technical Project Manager en Málaga. Coordino proyectos aeroespaciales y de software, planifico capacidad y automatizo el seguimiento con Jira e IA.">
 <link rel="icon" type="image/png" href="assets/simbolo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -168,6 +168,10 @@ h2.sec{font-size:clamp(28px,3.4vw,38px);font-weight:800;font-stretch:112%;letter
 .contact .btn:hover{background:#fff;color:var(--navy)}
 footer{background:var(--navy);color:#9FB0C8;font-size:14px;padding:0 0 32px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #34476A;padding-top:22px}
+.demo{padding:18px;background:var(--teal-soft);border-radius:8px;font-size:16px;color:var(--navy)}
+.demo input{display:block;width:100%;margin:16px 0;accent-color:var(--teal)}
+.demo output{display:block;font-weight:700;margin-top:8px}
+@media(max-width:480px){.facts dd{font-size:15px}.facts{gap:16px}}
 </style>
 </head>
 <body>
@@ -196,11 +200,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <section class="hero" id="inicio">
     <p class="hello" data-i18n="hello">Hola, soy</p>
     <h1><span>Fran Sánchez</span><span>Peña</span></h1>
-    <p class="tagline" data-i18n="tagline">Project Manager y Scrum Master. Pongo orden donde varios equipos, programas y prioridades compiten por las mismas horas.</p>
+    <p class="tagline" data-i18n="tagline">Technical Project Manager. Coordino proyectos aeroespaciales y de software entre cinco departamentos de ingeniería y unas 40 personas.</p>
     <dl class="facts">
-      <div><dt data-i18n="f1t">Busco</dt><dd data-i18n="f1">Project Manager, Scrum Master o Product</dd></div>
-      <div><dt data-i18n="f2t">Desde</dt><dd data-i18n="f2">Málaga, presencial o híbrido</dd></div>
-      <div><dt data-i18n="f3t">Ahora mismo</dt><dd data-i18n="f3">Preparando la certificación PMP</dd></div>
+      <div><dt data-i18n="f1t">Especialidad</dt><dd data-i18n="f1">Planificación de capacidad y entregas</dd></div>
+      <div><dt data-i18n="f2t">Disponibilidad</dt><dd data-i18n="f2">Málaga · Híbrido o remoto desde España para Europa</dd></div>
+      <div><dt data-i18n="f3t">Automatización</dt><dd data-i18n="f3">Jira, BigPicture e IA aplicada</dd></div>
       <div><dt data-i18n="f4t">Idiomas</dt><dd data-i18n="f4">Español nativo, inglés C1+</dd></div>
     </dl>
     <div class="ctas">
@@ -225,7 +229,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <h2 class="sec" data-i18n="about_t">Sobre mí</h2>
       <div class="prose">
         <p data-i18n="about_1">Coordino la cartera de cinco departamentos de ingeniería en Clue Technologies, del grupo Indra: unas 40 personas que trabajan a la vez para programas aeroespaciales de Airbus e Indra.</p>
-        <p data-i18n="about_2">Mi trabajo no es llevar un proyecto, sino que muchos proyectos convivan sin pisarse. Planifico la capacidad que comparten, decido con los programas qué se mueve cuando entra algo urgente y hago visible el avance real para que nadie se entere tarde de un retraso.</p>
+        <p data-i18n="about_2">Cuando dos programas necesitan al mismo especialista, comparo qué hitos se moverían con cada opción y acuerdo las prioridades con los responsables.</p>
         <p data-i18n="about_3">Antes fui PM del consorcio BlueSIM, un proyecto de I+D financiado con fondos NextGenerationEU. Soy Ingeniero en Organización Industrial, Máster en Dirección de Proyectos e IA Aplicada y Scrum Master certificado, y uso la IA a diario para construir mis propias herramientas de gestión.</p>
       </div>
     </div>
@@ -284,16 +288,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <h2 class="sec" data-i18n="proj_t">Proyectos</h2>
       <div>
         <div class="proj"><details open>
-          <summary><div><h3>BlueSIM</h3><p data-i18n="pr1s">I+D en IA con financiación europea, 2025</p></div><span class="tog" aria-hidden="true"></span></summary>
+          <summary><div><h3 data-i18n="pr3t">Planificación de software y alertas en Jira</h3><p data-i18n="pr3s">Uso interno, 2026</p></div><span class="tog" aria-hidden="true"></span></summary>
           <div class="body">
             <div>
-              <p data-i18n="pr1a">Plataforma de entrenamiento sintético para vehículos marinos autónomos: datasets realistas y trazables para entrenar algoritmos de Deep Learning y Deep Reinforcement Learning.</p>
-              <p data-i18n="pr1b">Como PM del consorcio llevé el seguimiento de hitos y entregables de todos los socios, las evidencias para la justificación técnica y económica, los informes al ministerio y la preparación para auditorías. Gestioné retrasos de socios y cambios de alcance en pleno desarrollo, y cerramos con el 100% de los paquetes de trabajo en plazo.</p>
+              <p data-i18n="pr3a">Desarrollé dos herramientas con Claude. Una lee Jira en tiempo real para detectar desviaciones antes de cada hito. La otra genera un Gantt de componentes de software a partir de la capacidad disponible del equipo.</p>
+              <p data-i18n="pr3b">Este ejemplo independiente usa datos ficticios. Prueba cómo cambia la fecha de entrega cuando se retrasa una revisión obligatoria.</p>
+<div class="demo">
+<label for="delay" data-i18n="delay">Retraso de la revisión en días laborables</label>
+<input id="delay" type="range" min="0" max="8" value="4">
+<div data-i18n="baseline">Plan de 10 días · 2 días de margen</div>
+<output for="delay" id="impact" aria-live="polite"></output>
+</div>
             </div>
             <dl class="meta">
-              <dt data-i18n="m_fund">Financiación</dt><dd data-i18n="pr1f">PERTE Naval, PRTR, NextGenerationEU</dd>
-              <dt data-i18n="m_part">Socios</dt><dd>Clue (coord.), Navantia, SAES, TTI Norte, Perseo</dd>
-              <dt data-i18n="m_tools">Ámbito</dt><dd class="tags"><span>Deep Learning</span><span data-i18n="tg_cons">Consorcio</span><span data-i18n="tg_just">Justificación</span></dd>
+              <dt data-i18n="m_tools">Ámbito</dt><dd class="tags"><span>Claude</span><span>Jira</span><span data-i18n="tg_plan">Planificación</span></dd>
             </dl>
           </div>
         </details></div>
@@ -313,14 +321,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         </details></div>
 
         <div class="proj"><details>
-          <summary><div><h3 data-i18n="pr3t">Herramientas de gestión construidas con IA</h3><p data-i18n="pr3s">Uso interno, 2026</p></div><span class="tog" aria-hidden="true"></span></summary>
+          <summary><div><h3>BlueSIM</h3><p data-i18n="pr1s">I+D en IA con financiación europea, 2025</p></div><span class="tog" aria-hidden="true"></span></summary>
           <div class="body">
             <div>
-              <p data-i18n="pr3a">Con Claude he desarrollado las herramientas que no existían en mi día a día: un radar de PM que lee Jira en vivo y señala desviaciones antes de que lleguen a un hito, y un motor que genera la planificación y el Gantt de los componentes de software a partir de la capacidad real del equipo.</p>
-              <p data-i18n="pr3b">Son herramientas internas y confidenciales, así que no puedo enseñarlas aquí, pero sí contar en una entrevista cómo las construí y qué cambiaron.</p>
+              <p data-i18n="pr1a">Plataforma de entrenamiento sintético para vehículos marinos autónomos: datasets realistas y trazables para entrenar algoritmos de Deep Learning y Deep Reinforcement Learning.</p>
+              <p data-i18n="pr1b">Como PM del consorcio llevé el seguimiento de hitos y entregables de todos los socios, las evidencias para la justificación técnica y económica, los informes al ministerio y la preparación para auditorías. Gestioné retrasos de socios y cambios de alcance en pleno desarrollo, y cerramos con el 100% de los paquetes de trabajo en plazo.</p>
             </div>
             <dl class="meta">
-              <dt data-i18n="m_tools">Ámbito</dt><dd class="tags"><span>Claude</span><span>Jira</span><span data-i18n="tg_plan">Planificación</span></dd>
+              <dt data-i18n="m_fund">Financiación</dt><dd data-i18n="pr1f">PERTE Naval, PRTR, NextGenerationEU</dd>
+              <dt data-i18n="m_part">Socios</dt><dd>Clue (coord.), Navantia, SAES, TTI Norte, Perseo</dd>
+              <dt data-i18n="m_tools">Ámbito</dt><dd class="tags"><span>Deep Learning</span><span data-i18n="tg_cons">Consorcio</span><span data-i18n="tg_just">Justificación</span></dd>
             </dl>
           </div>
         </details></div>
@@ -392,11 +402,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <script>
 const T={
 en:{skip:"Skip to content",nav_about:"About",nav_exp:"Experience",nav_proj:"Projects",nav_edu:"Education",nav_contact:"Contact",
-hello:"Hi, I'm",tagline:"Project Manager and Scrum Master. I bring order where teams, programs and priorities compete for the same hours.",
-f1t:"Looking for",f1:"Project Manager, Scrum Master or Product roles",f2t:"Based in",f2:"Málaga, on-site or hybrid",f3t:"Right now",f3:"Preparing for the PMP certification",f4t:"Languages",f4:"Native Spanish, C1+ English",
+delay:"Review delay in working days",baseline:"10-day plan · 2 days of slack",hello:"Hi, I'm",tagline:"Technical Project Manager. I coordinate aerospace and software delivery across five engineering departments and around 40 people.",
+f1t:"Focus",f1:"Capacity planning and delivery",f2t:"Location",f2:"Málaga · Hybrid locally or remote from Spain for European teams",f3t:"Automation",f3:"Jira, BigPicture and applied AI",f4t:"Languages",f4:"Native Spanish, C1+ English",
 cta_cv:"Download CV (PDF)",cta_write:"Get in touch",plan_title:"My career, planned like a project",plan_hint:"Click a bar or a milestone to see the details.",
 about_t:"About me",about_1:"I coordinate the portfolio of five engineering departments at Clue Technologies, part of the Indra Group: around 40 people working in parallel on Airbus and Indra aerospace programs.",
-about_2:"My job isn't to run one project, but to keep many projects from stepping on each other. I plan the capacity they share, agree with the programs what moves when something urgent comes in, and make real progress visible so nobody finds out about a delay too late.",
+about_2:"When two programs need the same specialist, I compare how each option affects milestones and agree on priorities with program leads.",
 about_3:"Before that I was consortium PM of BlueSIM, an R&D project funded by NextGenerationEU. I'm an Industrial Organization Engineer with a Master's in Project Management and Applied AI and a certified Scrum Master, and I use AI every day to build my own management tools.",
 how_t:"How I work",p1t:"Rules before emergencies",p1:"Without formal authority, a plan only holds if the rules are agreed before the first emergency arrives: one intake channel, clear criteria and who decides what.",
 p2t:"Data everyone can see",p2:"Standardized reporting and deviations surfaced in time. A problem that arrives with its impact analyzed and options on the table gets solved; one that arrives late gets suffered.",
@@ -420,9 +430,9 @@ pr2t:"Cross-department demand governance",pr2s:"Clue Technologies, 2026",
 pr2a:"Programs asked engineers for work directly, in the corridor or by email. Priorities shifted every week and delays were blamed on the wrong team.",
 pr2b:"I designed a system with a single Jira intake channel, mandatory entry criteria, a RACI matrix and a program alignment board. Now every urgent request arrives with its impact assessed, and every delay is charged to whoever causes it.",
 pr2f:"5 departments, ~40 people",
-pr3t:"Management tools built with AI",pr3s:"Internal use, 2026",
-pr3a:"With Claude I built the tools my day-to-day was missing: a PM radar that reads Jira live and flags deviations before they hit a milestone, and an engine that generates the software component plan and Gantt from the team's real capacity.",
-pr3b:"They are internal and confidential, so I can't show them here, but I'm happy to explain in an interview how I built them and what they changed.",tg_plan:"Planning",
+pr3t:"Software scheduling and Jira alerts",pr3s:"Internal use, 2026",
+pr3a:"I built two tools with Claude. One reads live Jira data to flag deviations ahead of milestones. The other generates a Gantt chart for software components based on team capacity.",
+pr3b:"This independent example uses fictional data. See how a delay in a required review affects delivery.",tg_plan:"Planning",
 pr4s:"Own venture, 2026",pr4a:"A dashboard service for inventory, stock and purchasing aimed at local retailers. I assess businesses with low digital maturity, pick the use case with the clearest return and design something the shop owner will actually use.",tg_ent:"Entrepreneurship",tg_ret:"Retail",
 pr5s:"Master's final project, ESDEN, 2026",pr5a:"An AI-enabled SaaS platform for digital marketing agencies. I built the full business case (NPV, IRR, payback and sensitivity analysis), the project charter and the management plan, using a hybrid lifecycle of gated phases and Scrum sprints.",
 edu_t:"Education",e1:"Master's in Project Management and Applied Artificial Intelligence",e2:"BSc in Industrial Organization Engineering",e2s:"University of Málaga. Specialization in Innovation Systems and Technological Competitiveness",inprog:"In progress",tools_t:"Tools I use every day",
@@ -474,13 +484,20 @@ function show(k,btn,silent){
  document.querySelectorAll("#gantt button").forEach(b=>b.setAttribute("aria-expanded",b.dataset.k===k?"true":"false"));
 }
 const ES={};document.querySelectorAll("[data-i18n]").forEach(el=>ES[el.dataset.i18n]=el.innerHTML);T.es=ES;
+function updateImpact(){
+ const d=Number(document.querySelector('#delay').value), late=Math.max(0,d-2);
+ document.querySelector('#impact').textContent=lang==='es'?
+ 'Revisión +'+d+' d · Entrega prevista para el día '+(10+late)+(late?' (+'+late+' d)':' (en plazo)'):
+ 'Review +'+d+'d · Delivery on day '+(10+late)+(late?' (+'+late+'d)':' (on time)');
+}
+document.querySelector('#delay').addEventListener('input',updateImpact);
 function setLang(l){
- lang=l;document.documentElement.lang=l;
+ lang=l;document.documentElement.lang=l;updateImpact();
  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=T[l][el.dataset.i18n];if(v!==undefined)el.innerHTML=v;});
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
  const cv=l==="es"?"cv/CV-Fran-Sanchez-Pena-ES.pdf":"cv/CV-Fran-Sanchez-Pena-EN.pdf";
  document.getElementById("cvlink").href=cv;document.getElementById("cvlink2").href=cv;
- document.title=l==="es"?"Fran Sánchez Peña · Project Manager y Scrum Master":"Fran Sánchez Peña · Project Manager & Scrum Master";
+ document.title=l==="es"?"Fran Sánchez Peña · Technical Project Manager":"Fran Sánchez Peña · Technical Project Manager";
  try{localStorage.setItem("lang",l)}catch(e){}
  renderGantt();
 }
