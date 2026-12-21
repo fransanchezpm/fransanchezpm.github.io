@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fran Sánchez Peña · Project Manager & Scrum Master</title>
+<meta name="description" content="Project Manager y Scrum Master en Málaga. Gestión de carteras de ingeniería, proyectos con financiación europea e IA aplicada a la gestión.">
+<link rel="icon" type="image/png" href="assets/simbolo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#13213A; --navy-2:#2A3A57; --teal:#12806A; --teal-soft:#D7EEE8;
+  --orange:#F28C28; --paper:#F6F7F9; --white:#FFFFFF; --slate:#5B6472; --line:#D9DEE6;
+  --max:1120px; --pad:clamp(20px,5vw,56px);
+  --f:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font-family:var(--f);font-size:17px;line-height:1.6;color:var(--navy);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--navy);color:#fff;padding:8px 14px;z-index:50}
+.skip:focus{left:12px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* Nav */
+header.top{position:sticky;top:0;z-index:20;background:rgba(246,247,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.brand img{width:26px;height:auto}
+.nav ul{display:flex;gap:26px;list-style:none;margin-left:auto}
+.nav ul a{text-decoration:none;font-size:15px;color:var(--navy-2)}
+.nav ul a:hover{color:var(--teal)}
+.lang{display:flex;border:1.5px solid var(--navy);border-radius:6px;overflow:hidden}
+.lang button{font:600 13px var(--f);background:transparent;border:0;padding:6px 10px;cursor:pointer;color:var(--navy)}
+.lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
+@media (max-width:820px){.nav ul{display:none}.lang{margin-left:auto}}
+
+/* Hero */
+.hero{padding:clamp(56px,10vw,110px) 0 40px}
+.hello{color:var(--slate);font-size:20px;margin-bottom:6px}
+h1{font-weight:800;font-stretch:118%;font-size:clamp(46px,9.2vw,112px);line-height:.95;letter-spacing:-.035em;margin-bottom:28px}
+h1 span{display:block}
+.tagline{font-size:clamp(19px,2.2vw,24px);line-height:1.45;max-width:30em;color:var(--navy-2)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;padding:22px 0;border-top:2px solid var(--navy);border-bottom:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--slate);margin-bottom:4px}
+.facts dd{font-weight:600;font-size:17px;line-height:1.35}
+@media (max-width:820px){.facts{grid-template-columns:1fr 1fr}}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-block;font:600 16px var(--f);text-decoration:none;padding:14px 24px;border-radius:6px;border:2px solid var(--navy);transition:background .15s,color .15s}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--navy-2);border-color:var(--navy-2)}
+.btn.ghost:hover{background:var(--navy);color:#fff}
+
+/* Gantt: the signature */
+.plan{padding:48px 0 24px}
+.plan-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.plan-head h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.plan-head p{color:var(--slate);font-size:15px}
+.gantt-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--white)}
+.gantt{min-width:760px;position:relative;padding:8px 20px 18px}
+.g-axis{display:grid;grid-template-columns:230px 1fr;font-size:13px;color:var(--slate);border-bottom:1px solid var(--line);padding:8px 0}
+.g-years{position:relative;height:18px}
+.g-years span{position:absolute;transform:translateX(-50%)}
+.g-row{display:grid;grid-template-columns:230px 1fr;align-items:center;min-height:46px;border-bottom:1px dashed #E7EAEF}
+.g-row:last-of-type{border-bottom:0}
+.g-label{font-size:14px;line-height:1.3;padding-right:14px;position:sticky;left:0;z-index:3;background:var(--white);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+@media (max-width:640px){.g-label{box-shadow:6px 0 8px -6px rgba(19,33,58,.18);font-size:12.5px;padding-right:8px}.g-label small{font-size:11px}.g-axis,.g-row{grid-template-columns:128px 1fr}.gantt{min-width:640px;padding:8px 12px 18px}}
+.g-label small{display:block;color:var(--slate);font-size:12.5px}
+.g-track{position:relative;height:46px}
+.bar{position:absolute;top:13px;height:20px;border:0;border-radius:4px;cursor:pointer;padding:0;transition:filter .15s, box-shadow .15s}
+.bar:hover,.bar[aria-expanded="true"]{box-shadow:0 0 0 3px rgba(242,140,40,.45)}
+.bar.navy{background:var(--navy)}
+.bar.teal{background:var(--teal)}
+.bar.soft{background:#9AA6B6}
+.bar.dash{background:repeating-linear-gradient(90deg,var(--teal) 0 14px,transparent 14px 22px);border:1.5px solid var(--teal);height:18px;top:14px}
+.bar.open::after{content:"";position:absolute;right:-1px;top:0;bottom:0;width:18px;background:linear-gradient(90deg,transparent,var(--white));border-radius:0 4px 4px 0}
+.ms{position:absolute;top:13px;width:20px;height:20px;background:var(--orange);transform:translateX(-50%) rotate(45deg);border-radius:3px;border:0;cursor:pointer}
+.ms:hover,.ms[aria-expanded="true"]{box-shadow:0 0 0 3px rgba(19,33,58,.3)}
+.today{position:absolute;top:0;bottom:0;width:0;border-left:2px solid var(--orange);pointer-events:none}
+.today span{position:absolute;bottom:-2px;left:6px;font-size:12px;font-weight:600;color:var(--orange);white-space:nowrap}
+.g-detail{margin-top:14px;min-height:64px;padding:16px 20px;border-left:4px solid var(--orange);background:var(--white);border-radius:0 8px 8px 0;font-size:16px}
+.g-detail strong{display:block;font-size:17px;margin-bottom:2px}
+.g-detail p{color:var(--navy-2)}
+
+/* Sections */
+section.block{padding:clamp(64px,9vw,104px) 0 0}
+.sec-grid{display:grid;grid-template-columns:260px 1fr;gap:40px}
+@media (max-width:820px){.sec-grid{grid-template-columns:1fr;gap:18px}}
+h2.sec{font-size:clamp(28px,3.4vw,38px);font-weight:800;font-stretch:112%;letter-spacing:-.025em;line-height:1.05}
+.prose p{max-width:62ch;margin-bottom:16px;font-size:18px;color:var(--navy-2)}
+.prose p:first-child{font-size:21px;color:var(--navy);line-height:1.45}
+
+/* Principles */
+.princ{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:2px solid var(--navy)}
+.princ div{padding:22px 24px 24px 0;border-bottom:1px solid var(--line)}
+.princ div:nth-child(odd){border-right:1px solid var(--line)}
+.princ div:nth-child(even){padding-left:24px}
+.princ h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.princ p{color:var(--navy-2);font-size:16px}
+@media (max-width:640px){.princ{grid-template-columns:1fr}.princ div{border-right:0!important;padding-left:0!important}}
+
+/* Experience */
+.job{border-top:2px solid var(--navy);padding-top:18px}
+.job-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.job-head h3{font-size:22px;font-weight:700}
+.job-head .when{color:var(--slate);font-size:15px}
+.job .org{color:var(--teal);font-weight:600;margin:2px 0 18px}
+.stage{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+.stage h4{font-size:15px;font-weight:700;line-height:1.35}
+.stage h4 span{display:block;font-weight:400;color:var(--slate);font-size:14px}
+.stage ul{list-style:none}
+.stage li{position:relative;padding-left:20px;margin-bottom:10px;color:var(--navy-2);font-size:16.5px}
+.stage li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--teal);border-radius:2px}
+@media (max-width:640px){.stage{grid-template-columns:1fr;gap:8px}}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.numbers div{padding:18px 16px 18px 0}
+.numbers b{display:block;white-space:nowrap;font-size:clamp(24px,2.6vw,34px);font-weight:800;font-stretch:115%;letter-spacing:-.02em;line-height:1.1}
+.numbers span{font-size:14px;color:var(--slate)}
+@media (max-width:820px){.numbers{grid-template-columns:1fr 1fr}}
+
+/* Projects */
+.proj{border-top:1px solid var(--line)}
+.proj:first-child{border-top:2px solid var(--navy)}
+.proj details{padding:0}
+.proj summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:20px 0}
+.proj summary::-webkit-details-marker{display:none}
+.proj summary h3{font-size:21px;font-weight:700;line-height:1.25}
+.proj summary p{color:var(--slate);font-size:15px;margin-top:2px}
+.proj .tog{width:34px;height:34px;border:1.5px solid var(--navy);border-radius:50%;position:relative;flex:none}
+.proj .tog::before,.proj .tog::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--navy);transform:translate(-50%,-50%)}
+.proj .tog::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s}
+.proj details[open] .tog::after{transform:translate(-50%,-50%) rotate(0)}
+.proj .body{display:grid;grid-template-columns:1fr 240px;gap:32px;padding:0 0 26px}
+.proj .body p{color:var(--navy-2);margin-bottom:12px;max-width:62ch}
+.proj .meta{font-size:14px;color:var(--slate)}
+.proj .meta dt{font-weight:600;color:var(--navy);margin-top:10px}
+.proj .meta dt:first-child{margin-top:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tags span{font-size:13px;padding:3px 9px;border-radius:20px;background:var(--teal-soft);color:#0C5C4C}
+@media (max-width:720px){.proj .body{grid-template-columns:1fr}}
+
+/* Education */
+.edu li{list-style:none;display:grid;grid-template-columns:1fr auto;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.edu li:first-child{border-top:2px solid var(--navy)}
+.edu b{font-size:18px}
+.edu small{display:block;color:var(--slate);font-size:15px}
+.edu .yr{color:var(--slate);font-size:15px;white-space:nowrap}
+.status{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:20px;border:1.5px dashed var(--teal);color:var(--teal);margin-left:8px;vertical-align:2px}
+.tools{margin-top:34px}
+.tools h3{font-size:18px;margin-bottom:10px}
+.tools .tags span{font-size:14px;padding:5px 12px;background:var(--white);border:1px solid var(--line);color:var(--navy)}
+
+/* Contact */
+.contact{margin-top:clamp(72px,10vw,120px);background:var(--navy);color:#fff;padding:clamp(56px,8vw,88px) 0}
+.contact h2{font-weight:800;font-stretch:118%;font-size:clamp(34px,6vw,68px);letter-spacing:-.03em;line-height:1}
+.contact p.lead{font-size:20px;color:#C9D2E0;margin:18px 0 34px;max-width:36em}
+.clinks{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #34476A}
+.clinks a{display:block;padding:20px 16px 20px 0;text-decoration:none;border-bottom:1px solid #34476A}
+.clinks a span{display:block;font-size:14px;color:#9FB0C8}
+.clinks a b{font-size:18px;font-weight:600;word-break:break-word}
+.clinks a:hover b{color:#7FD6C2}
+@media (max-width:820px){.clinks{grid-template-columns:1fr}}
+.contact .btn{border-color:#fff;color:#fff;margin-top:34px}
+.contact .btn:hover{background:#fff;color:var(--navy)}
+footer{background:var(--navy);color:#9FB0C8;font-size:14px;padding:0 0 32px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #34476A;padding-top:22px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+
+<header class="top">
+  <nav class="wrap nav" aria-label="Principal">
+    <a class="brand" href="#inicio"><img src="assets/simbolo.png" alt="" width="26" height="27">Fran Sánchez Peña</a>
+    <ul>
+      <li><a href="#sobre-mi" data-i18n="nav_about">Sobre mí</a></li>
+      <li><a href="#experiencia" data-i18n="nav_exp">Experiencia</a></li>
+      <li><a href="#proyectos" data-i18n="nav_proj">Proyectos</a></li>
+      <li><a href="#formacion" data-i18n="nav_edu">Formación</a></li>
+      <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <section class="hero" id="inicio">
+    <p class="hello" data-i18n="hello">Hola, soy</p>
+    <h1><span>Fran Sánchez</span><span>Peña</span></h1>
+    <p class="tagline" data-i18n="tagline">Project Manager y Scrum Master. Pongo orden donde varios equipos, programas y prioridades compiten por las mismas horas.</p>
+    <dl class="facts">
+      <div><dt data-i18n="f1t">Busco</dt><dd data-i18n="f1">Project Manager, Scrum Master o Product</dd></div>
+      <div><dt data-i18n="f2t">Desde</dt><dd data-i18n="f2">Málaga, presencial o híbrido</dd></div>
+      <div><dt data-i18n="f3t">Ahora mismo</dt><dd data-i18n="f3">Preparando la certificación PMP</dd></div>
+      <div><dt data-i18n="f4t">Idiomas</dt><dd data-i18n="f4">Español nativo, inglés C1+</dd></div>
+    </dl>
+    <div class="ctas">
+      <a class="btn primary" id="cvlink" href="cv/CV-Fran-Sanchez-Pena-ES.pdf" download data-i18n="cta_cv">Descargar CV (PDF)</a>
+      <a class="btn ghost" href="#contacto" data-i18n="cta_write">Escríbeme</a>
+    </div>
+  </section>
+
+  <section class="plan" aria-labelledby="plan-title">
+    <div class="plan-head">
+      <h2 id="plan-title" data-i18n="plan_title">Mi trayectoria, planificada como un proyecto</h2>
+      <p data-i18n="plan_hint">Pulsa una barra o un hito para ver el detalle.</p>
+    </div>
+    <div class="gantt-scroll">
+      <div class="gantt" id="gantt"></div>
+    </div>
+    <div class="g-detail" id="gdetail" aria-live="polite"></div>
+  </section>
+
+  <section class="block" id="sobre-mi">
+    <div class="sec-grid">
+      <h2 class="sec" data-i18n="about_t">Sobre mí</h2>
+      <div class="prose">
+        <p data-i18n="about_1">Coordino la cartera de cinco departamentos de ingeniería en Clue Technologies, del grupo Indra: unas 40 personas que trabajan a la vez para programas aeroespaciales de Airbus e Indra.</p>
+        <p data-i18n="about_2">Mi trabajo no es llevar un proyecto, sino que muchos proyectos convivan sin pisarse. Planifico la capacidad que comparten, decido con los programas qué se mueve cuando entra algo urgente y hago visible el avance real para que nadie se entere tarde de un retraso.</p>
+        <p data-i18n="about_3">Antes fui PM del consorcio BlueSIM, un proyecto de I+D financiado con fondos NextGenerationEU. Soy Ingeniero en Organización Industrial, Máster en Dirección de Proyectos e IA Aplicada y Scrum Master certificado, y uso la IA a diario para construir mis propias herramientas de gestión.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="how-t">
+    <div class="sec-grid">
+      <h2 class="sec" id="how-t" data-i18n="how_t">Cómo trabajo</h2>
+      <div class="princ">
+        <div><h3 data-i18n="p1t">Reglas antes que urgencias</h3><p data-i18n="p1">Sin autoridad jerárquica, un plan solo se sostiene si las reglas están acordadas antes de que llegue la primera urgencia: un canal de entrada, criterios claros y quién decide qué.</p></div>
+        <div><h3 data-i18n="p2t">Los datos, a la vista de todos</h3><p data-i18n="p2">Reporting estandarizado y desviaciones visibles a tiempo. Un problema que llega con su impacto analizado y con alternativas se resuelve; uno que llega tarde, se sufre.</p></div>
+        <div><h3 data-i18n="p3t">El método se adapta al equipo</h3><p data-i18n="p3">Scrum para software, Kanban para el laboratorio, fases con puertas de decisión para hardware. No impongo un marco: elijo el que encaja con cómo trabaja cada disciplina.</p></div>
+        <div><h3 data-i18n="p4t">La IA como herramienta de PM</h3><p data-i18n="p4">Construyo con IA las herramientas que me faltan: radares de desviación con datos de Jira en vivo o motores de planificación por capacidad real.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experiencia">
+    <div class="sec-grid">
+      <h2 class="sec" data-i18n="exp_t">Experiencia</h2>
+      <div>
+        <article class="job">
+          <div class="job-head"><h3>Project Manager</h3><span class="when" data-i18n="exp_when">Mar 2025 – actualidad</span></div>
+          <p class="org" data-i18n="exp_org">Clue Technologies (grupo Indra), Málaga</p>
+
+          <div class="stage">
+            <h4 data-i18n="st1">Gestión multidepartamental de ingeniería<span>Ene 2026 – actualidad</span></h4>
+            <ul>
+              <li data-i18n="st1a">Coordino la cartera de Hardware, Mecánica, RTL/FPGA, Test Means y Software: unas 40 personas para programas de Airbus Defence & Space, Airbus Helicopters e Indra.</li>
+              <li data-i18n="st1b">Desde noviembre de 2026 lidero el Pool transversal de Software: 21 personas, sprints de 2 semanas sobre fases DO-178C y control de valor ganado (EV/SPI).</li>
+              <li data-i18n="st1c">Diseñé un marco de gobierno de la demanda: canal único de peticiones en Jira, Definition of Ready, matriz RACI y comité de alineación de programas.</li>
+              <li data-i18n="st1d">Implanté un protocolo de trabajo no planificado: ninguna urgencia interrumpe una tarea en curso sin un trade-off acordado con los programas afectados.</li>
+            </ul>
+          </div>
+          <div class="stage">
+            <h4 data-i18n="st2">Proyectos de innovación y cliente<span>Mar 2025 – Dic 2025</span></h4>
+            <ul>
+              <li data-i18n="st2a">PM del consorcio BlueSIM (PERTE Naval, NextGenerationEU): 5 organizaciones, 9 paquetes de trabajo y justificación técnica y económica ante el ministerio.</li>
+              <li data-i18n="st2b">Proyecto de Airbus en el departamento de Test Means, con el 100% de los hitos cumplidos.</li>
+            </ul>
+          </div>
+        </article>
+
+        <div class="numbers">
+          <div><b>~40</b><span data-i18n="n1">personas coordinadas</span></div>
+          <div><b>5</b><span data-i18n="n2">departamentos de ingeniería</span></div>
+          <div><b data-i18n="n3v">40.800 h</b><span data-i18n="n3">de línea base en el Pool de SW</span></div>
+          <div><b>100%</b><span data-i18n="n4">paquetes de BlueSIM en plazo</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="proyectos">
+    <div class="sec-grid">
+      <h2 class="sec" data-i18n="proj_t">Proyectos</h2>
+      <div>
+        <div class="proj"><details open>
+          <summary><div><h3>BlueSIM</h3><p data-i18n="pr1s">I+D en IA con financiación europea, 2025</p></div><span class="tog" aria-hidden="true"></span></summary>
+          <div class="body">
+            <div>
+              <p data-i18n="pr1a">Plataforma de entrenamiento sintético para vehículos marinos autónomos: datasets realistas y trazables para entrenar algoritmos de Deep Learning y Deep Reinforcement Learning.</p>
+              <p data-i18n="pr1b">Como PM del consorcio llevé el seguimiento de hitos y entregables de todos los socios, las evidencias para la justificación técnica y económica, los informes al ministerio y la preparación para auditorías. Gestioné retrasos de socios y cambios de alcance en pleno desarrollo, y cerramos con el 100% de los paquetes de trabajo en plazo.</p>
+            </div>
+            <dl class="meta">
+              <dt data-i18n="m_fund">Financiación</dt><dd data-i18n="pr1f">PERTE Naval, PRTR, NextGenerationEU</dd>
+              <dt data-i18n="m_part">Socios</dt><dd>Clue (coord.), Navantia, SAES, TTI Norte, Perseo</dd>
+              <dt data-i18n="m_tools">Ámbito</dt><dd class="tags"><span>Deep Learning</span><span data-i18n="tg_cons">Consorcio</span><span data-i18n="tg_just">Justificación</span></dd>
+            </dl>
+          </div>
+        </details></div>
+
+        <div class="proj"><details>
+          <summary><div><h3 data-i18n="pr2t">Gobierno de la demanda multidepartamental</h3><p data-i18n="pr2s">Clue Technologies, 2026</p></div><span class="tog" aria-hidden="true"></span></summary>
+          <div class="body">
+            <div>
+              <p data-i18n="pr2a">Los programas pedían trabajo directamente a los ingenieros, por pasillo o por correo. Las prioridades cambiaban cada semana y los retrasos se imputaban al equipo equivocado.</p>
+              <p data-i18n="pr2b">Diseñé un sistema con un canal único de entrada en Jira, criterios de entrada obligatorios, matriz RACI y un comité de alineación de programas. Ahora cada urgencia llega con su impacto evaluado y cada retraso se imputa a quien lo provoca.</p>
+            </div>
+            <dl class="meta">
+              <dt data-i18n="m_scope">Alcance</dt><dd data-i18n="pr2f">5 departamentos, ~40 personas</dd>
+              <dt data-i18n="m_tools">Ámbito</dt><dd class="tags"><span>Jira</span><span>BigPicture</span><span>RACI</span><span>EVM</span></dd>
+            </dl>
+          </div>
+        </details></div>
+
+        <div class="proj"><details>
+          <summary><div><h3 data-i18n="pr3t">Herramientas de gestión construidas con IA</h3><p data-i18n="pr3s">Uso interno, 2026</p></div><span class="tog" aria-hidden="true"></span></summary>
+          <div class="body">
+            <div>
+              <p data-i18n="pr3a">Con Claude he desarrollado las herramientas que no existían en mi día a día: un radar de PM que lee Jira en vivo y señala desviaciones antes de que lleguen a un hito, y un motor que genera la planificación y el Gantt de los componentes de software a partir de la capacidad real del equipo.</p>
+              <p data-i18n="pr3b">Son herramientas internas y confidenciales, así que no puedo enseñarlas aquí, pero sí contar en una entrevista cómo las construí y qué cambiaron.</p>
+            </div>
+            <dl class="meta">
+              <dt data-i18n="m_tools">Ámbito</dt><dd class="tags"><span>Claude</span><span>Jira</span><span data-i18n="tg_plan">Planificación</span></dd>
+            </dl>
+          </div>
+        </details></div>
+
+        <div class="proj"><details>
+          <summary><div><h3>CUBO</h3><p data-i18n="pr4s">Proyecto propio, 2026</p></div><span class="tog" aria-hidden="true"></span></summary>
+          <div class="body">
+            <div>
+              <p data-i18n="pr4a">Servicio de cuadros de mando de inventario, stock y compras para comercios locales. Diagnostico negocios con poca madurez digital, elijo el caso de uso con el retorno más claro y diseño algo que el comerciante use de verdad.</p>
+            </div>
+            <dl class="meta">
+              <dt data-i18n="m_tools">Ámbito</dt><dd class="tags"><span data-i18n="tg_ent">Emprendimiento</span><span>Dashboards</span><span data-i18n="tg_ret">Retail</span></dd>
+            </dl>
+          </div>
+        </details></div>
+
+        <div class="proj"><details>
+          <summary><div><h3>OneAgency</h3><p data-i18n="pr5s">Proyecto fin de máster, ESDEN, 2026</p></div><span class="tog" aria-hidden="true"></span></summary>
+          <div class="body">
+            <div>
+              <p data-i18n="pr5a">Plataforma SaaS con funcionalidades de IA para agencias de marketing digital. Desarrollé el caso de negocio completo (VAN, TIR, payback y análisis de sensibilidad), el acta de constitución y el plan de dirección, con un ciclo de vida híbrido de fases con puertas de decisión y sprints de Scrum.</p>
+            </div>
+            <dl class="meta">
+              <dt data-i18n="m_tools">Ámbito</dt><dd class="tags"><span>SaaS</span><span>AI Act</span><span>RGPD</span><span>Stage-Gate</span></dd>
+            </dl>
+          </div>
+        </details></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="formacion">
+    <div class="sec-grid">
+      <h2 class="sec" data-i18n="edu_t">Formación</h2>
+      <div>
+        <ul class="edu">
+          <li><div><b data-i18n="e1">Máster en Dirección de Proyectos e Inteligencia Artificial Aplicada</b><small>ESDEN Business School</small></div><span class="yr">2026</span></li>
+          <li><div><b data-i18n="e2">Grado en Ingeniería en Organización Industrial</b><small data-i18n="e2s">Universidad de Málaga. Especialidad en Sistemas de Innovación y Competitividad Tecnológica</small></div><span class="yr">2020 – 2025</span></li>
+          <li><div><b>Project Management Professional (PMP)</b><span class="status" data-i18n="inprog">En preparación</span><small>PMI</small></div><span class="yr"></span></li>
+          <li><div><b>Scrum Master Professional Certificate (SMPC)</b><small>CertiProf</small></div><span class="yr"></span></li>
+          <li><div><b>Project Management Fundamentals</b><small>Coursera</small></div><span class="yr"></span></li>
+        </ul>
+        <div class="tools">
+          <h3 data-i18n="tools_t">Herramientas que uso a diario</h3>
+          <div class="tags"><span>Jira</span><span>BigPicture</span><span>Confluence</span><span>Power BI</span><span>Excel / Google Sheets</span><span>Notion</span><span>Claude</span><span>ChatGPT</span><span>Gemini</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <h2 data-i18n="c_t">¿Hablamos?</h2>
+    <p class="lead" data-i18n="c_lead">Si tienes un proyecto, un equipo o una cartera que necesita orden, escríbeme y te respondo lo antes posible.</p>
+    <div class="clinks">
+      <a href="mailto:fransanchezprojects@gmail.com"><span>Email</span><b>fransanchezprojects@gmail.com</b></a>
+      <a href="tel:+34638772020"><span data-i18n="c_phone">Teléfono</span><b>+34 638 772 020</b></a>
+      <a href="https://www.linkedin.com/in/TU-USUARIO" target="_blank" rel="noopener"><span>LinkedIn</span><b>Fran Sánchez Peña</b></a>
+    </div>
+    <a class="btn" id="cvlink2" href="cv/CV-Fran-Sanchez-Pena-ES.pdf" download data-i18n="cta_cv">Descargar CV (PDF)</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Fran Sánchez Peña</span><span data-i18n="foot">Málaga, España</span></div></footer>
+
+<script>
+const T={
+en:{skip:"Skip to content",nav_about:"About",nav_exp:"Experience",nav_proj:"Projects",nav_edu:"Education",nav_contact:"Contact",
+hello:"Hi, I'm",tagline:"Project Manager and Scrum Master. I bring order where teams, programs and priorities compete for the same hours.",
+f1t:"Looking for",f1:"Project Manager, Scrum Master or Product roles",f2t:"Based in",f2:"Málaga, on-site or hybrid",f3t:"Right now",f3:"Preparing for the PMP certification",f4t:"Languages",f4:"Native Spanish, C1+ English",
+cta_cv:"Download CV (PDF)",cta_write:"Get in touch",plan_title:"My career, planned like a project",plan_hint:"Click a bar or a milestone to see the details.",
+about_t:"About me",about_1:"I coordinate the portfolio of five engineering departments at Clue Technologies, part of the Indra Group: around 40 people working in parallel on Airbus and Indra aerospace programs.",
+about_2:"My job isn't to run one project, but to keep many projects from stepping on each other. I plan the capacity they share, agree with the programs what moves when something urgent comes in, and make real progress visible so nobody finds out about a delay too late.",
+about_3:"Before that I was consortium PM of BlueSIM, an R&D project funded by NextGenerationEU. I'm an Industrial Organization Engineer with a Master's in Project Management and Applied AI and a certified Scrum Master, and I use AI every day to build my own management tools.",
+how_t:"How I work",p1t:"Rules before emergencies",p1:"Without formal authority, a plan only holds if the rules are agreed before the first emergency arrives: one intake channel, clear criteria and who decides what.",
+p2t:"Data everyone can see",p2:"Standardized reporting and deviations surfaced in time. A problem that arrives with its impact analyzed and options on the table gets solved; one that arrives late gets suffered.",
+p3t:"The method fits the team",p3:"Scrum for software, Kanban for the lab, gated phases for hardware. I don't impose a framework: I pick the one that fits how each discipline works.",
+p4t:"AI as a PM tool",p4:"I use AI to build the tools I'm missing: deviation radars on live Jira data and planning engines driven by real capacity.",
+exp_t:"Experience",exp_when:"Mar 2025 – present",exp_org:"Clue Technologies (Indra Group), Málaga",
+st1:"Cross-functional engineering management<span>Jan 2026 – present</span>",
+st1a:"I coordinate the Hardware, Mechanics, RTL/FPGA, Test Means and Software portfolio: around 40 people serving Airbus Defence & Space, Airbus Helicopters and Indra programs.",
+st1b:"Since November 2026 I lead the transversal Software Pool: 21 people, 2-week sprints over DO-178C phases and earned value control (EV/SPI).",
+st1c:"I designed a demand governance framework: a single Jira intake channel, Definition of Ready, a RACI matrix and a program alignment board.",
+st1d:"I introduced an unplanned-work protocol: no urgent request interrupts work in progress without a trade-off agreed with the affected programs.",
+st2:"Innovation and client projects<span>Mar 2025 – Dec 2025</span>",
+st2a:"Consortium PM of BlueSIM (Naval PERTE, NextGenerationEU): 5 organizations, 9 work packages and technical and financial reporting to the funding ministry.",
+st2b:"Airbus project in the Test Means department, meeting 100% of milestones.",
+n1:"people coordinated",n2:"engineering departments",n3v:"40,800 h",n3:"baseline hours in the SW Pool",n4:"BlueSIM work packages on time",
+proj_t:"Projects",pr1s:"EU-funded AI R&D, 2025",
+pr1a:"A synthetic training platform for autonomous marine vehicles: realistic, traceable datasets to train Deep Learning and Deep Reinforcement Learning algorithms.",
+pr1b:"As consortium PM I tracked milestones and deliverables across all partners, gathered the evidence for technical and financial reporting, prepared reports for the ministry and kept the project audit-ready. I handled partner delays and mid-development scope changes, and we closed with 100% of work packages on time.",
+m_fund:"Funding",pr1f:"Naval PERTE, Spanish Recovery Plan, NextGenerationEU",m_part:"Partners",m_tools:"Area",m_scope:"Scope",tg_cons:"Consortium",tg_just:"Funding compliance",
+pr2t:"Cross-department demand governance",pr2s:"Clue Technologies, 2026",
+pr2a:"Programs asked engineers for work directly, in the corridor or by email. Priorities shifted every week and delays were blamed on the wrong team.",
+pr2b:"I designed a system with a single Jira intake channel, mandatory entry criteria, a RACI matrix and a program alignment board. Now every urgent request arrives with its impact assessed, and every delay is charged to whoever causes it.",
+pr2f:"5 departments, ~40 people",
+pr3t:"Management tools built with AI",pr3s:"Internal use, 2026",
+pr3a:"With Claude I built the tools my day-to-day was missing: a PM radar that reads Jira live and flags deviations before they hit a milestone, and an engine that generates the software component plan and Gantt from the team's real capacity.",
+pr3b:"They are internal and confidential, so I can't show them here, but I'm happy to explain in an interview how I built them and what they changed.",tg_plan:"Planning",
+pr4s:"Own venture, 2026",pr4a:"A dashboard service for inventory, stock and purchasing aimed at local retailers. I assess businesses with low digital maturity, pick the use case with the clearest return and design something the shop owner will actually use.",tg_ent:"Entrepreneurship",tg_ret:"Retail",
+pr5s:"Master's final project, ESDEN, 2026",pr5a:"An AI-enabled SaaS platform for digital marketing agencies. I built the full business case (NPV, IRR, payback and sensitivity analysis), the project charter and the management plan, using a hybrid lifecycle of gated phases and Scrum sprints.",
+edu_t:"Education",e1:"Master's in Project Management and Applied Artificial Intelligence",e2:"BSc in Industrial Organization Engineering",e2s:"University of Málaga. Specialization in Innovation Systems and Technological Competitiveness",inprog:"In progress",tools_t:"Tools I use every day",
+c_t:"Let's talk",c_lead:"If you have a project, a team or a portfolio that needs order, write to me and I'll get back to you as soon as I can.",c_phone:"Phone",foot:"Málaga, Spain"}
+};
+const G=[
+ {id:"uma",lab:{es:"Grado en Ing. en Organización Industrial",en:"BSc Industrial Organization Eng."},sub:{es:"Universidad de Málaga",en:"University of Málaga"},s:"2020-09",e:"2025-07",c:"soft",
+  d:{es:["Grado en Ingeniería en Organización Industrial","Universidad de Málaga, 2020–2025. Especialidad en Sistemas de Innovación y Competitividad Tecnológica."],en:["BSc in Industrial Organization Engineering","University of Málaga, 2020–2025. Specialization in Innovation Systems and Technological Competitiveness."]}},
+ {id:"clue",lab:{es:"Project Manager",en:"Project Manager"},sub:{es:"Clue Technologies (grupo Indra)",en:"Clue Technologies (Indra Group)"},s:"2025-03",e:"now",c:"navy",open:true,
+  d:{es:["Project Manager en Clue Technologies","Desde marzo de 2025, en ingeniería de sistemas embebidos para el sector aeroespacial."],en:["Project Manager at Clue Technologies","Since March 2025, in embedded systems engineering for aerospace."]}},
+ {id:"blue",lab:{es:"BlueSIM",en:"BlueSIM"},sub:{es:"PM del consorcio",en:"Consortium PM"},s:"2025-03",e:"2025-12",c:"teal",ms:"2025-12",
+  d:{es:["BlueSIM, PM del consorcio","I+D en IA financiado con NextGenerationEU. 5 organizaciones, 9 paquetes de trabajo."],en:["BlueSIM, consortium PM","AI R&D funded by NextGenerationEU. 5 organizations, 9 work packages."]},
+  md:{es:["Hito: cierre de BlueSIM","Diciembre de 2025. El 100% de los paquetes de trabajo entregados en plazo."],en:["Milestone: BlueSIM closure","December 2025. 100% of work packages delivered on time."]}},
+ {id:"multi",lab:{es:"Gestión multidepartamental",en:"Cross-department management"},sub:{es:"5 departamentos, ~40 personas",en:"5 departments, ~40 people"},s:"2026-01",e:"now",c:"teal",open:true,
+  d:{es:["Gestión multidepartamental","Desde enero de 2026: Hardware, Mecánica, RTL/FPGA, Test Means y Software, para programas de Airbus e Indra."],en:["Cross-department management","Since January 2026: Hardware, Mechanics, RTL/FPGA, Test Means and Software, for Airbus and Indra programs."]}},
+ {id:"sw",lab:{es:"Pool de Software",en:"Software Pool"},sub:{es:"21 personas, Scrum",en:"21 people, Scrum"},s:"2026-11",e:"now",c:"navy",open:true,
+  d:{es:["Lidero el Pool de Software","Desde noviembre de 2026. Sprints de 2 semanas sobre fases DO-178C y más de 40.800 h de línea base."],en:["Leading the Software Pool","Since November 2026. 2-week sprints over DO-178C phases and a baseline of 40,800+ hours."]}},
+ {id:"mst",lab:{es:"Máster en Dirección de Proyectos e IA",en:"Master's in PM and Applied AI"},sub:{es:"ESDEN Business School",en:"ESDEN Business School"},ms:"2026-07",
+  md:{es:["Hito: Máster completado","Máster en Dirección de Proyectos e Inteligencia Artificial Aplicada. Proyecto final: OneAgency."],en:["Milestone: Master's completed","Master's in Project Management and Applied AI. Final project: OneAgency."]}},
+ {id:"pmp",lab:{es:"Certificación PMP",en:"PMP certification"},sub:{es:"En preparación",en:"In progress"},s:"2026-12",e:"2027-04",c:"dash",
+  d:{es:["PMP, en preparación","Project Management Professional del PMI. Es mi siguiente hito."],en:["PMP, in progress","PMI's Project Management Professional. My next milestone."]}}
+];
+const START=new Date("2020-01-01"),END=new Date("2027-07-01"),NOW=new Date("2026-12-21");
+const pct=s=>{const d=s==="now"?NOW:new Date(s+"-01");return ((d-START)/(END-START)*100).toFixed(2)};
+let lang="es";
+function renderGantt(){
+ const g=document.getElementById("gantt");
+ let h='<div class="g-axis"><span></span><div class="g-years">';
+ for(let y=2020;y<=2027;y++)h+=`<span style="left:${pct(y+"-01")}%">${y}</span>`;
+ h+='</div></div>';
+ G.forEach(r=>{
+  h+=`<div class="g-row"><div class="g-label">${r.lab[lang]}<small>${r.sub[lang]}</small></div><div class="g-track">`;
+  if(r.s){const l=pct(r.s),w=pct(r.e)-l;h+=`<button type="button" class="bar ${r.c}${r.open?" open":""}" style="left:${l}%;width:${w}%" data-k="${r.id}|d" aria-label="${r.d[lang][0]}" aria-expanded="false"></button>`;}
+  if(r.ms)h+=`<button type="button" class="ms" style="left:${pct(r.ms)}%" data-k="${r.id}|md" aria-label="${r.md[lang][0]}" aria-expanded="false"></button>`;
+  h+='</div></div>';
+ });
+ g.innerHTML=h;
+ const t=document.createElement("div");t.className="today";
+ t.innerHTML=`<span>${lang==="es"?"Hoy":"Today"}</span>`;g.appendChild(t);
+ const tr=g.querySelector(".g-track");t.style.left=(tr.offsetLeft+tr.offsetWidth*pct("now")/100)+"px";
+ g.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.k,b)));
+ show(current,null,true);
+ const sc=document.querySelector(".gantt-scroll");if(sc.scrollWidth>sc.clientWidth)sc.scrollLeft=sc.scrollWidth;
+}
+let current="multi|d";
+function show(k,btn,silent){
+ current=k;const [id,f]=k.split("|");const r=G.find(x=>x.id===id);const [t,p]=r[f][lang];
+ document.getElementById("gdetail").innerHTML=`<strong>${t}</strong><p>${p}</p>`;
+ document.querySelectorAll("#gantt button").forEach(b=>b.setAttribute("aria-expanded",b.dataset.k===k?"true":"false"));
+}
+const ES={};document.querySelectorAll("[data-i18n]").forEach(el=>ES[el.dataset.i18n]=el.innerHTML);T.es=ES;
+function setLang(l){
+ lang=l;document.documentElement.lang=l;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const v=T[l][el.dataset.i18n];if(v!==undefined)el.innerHTML=v;});
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
+ const cv=l==="es"?"cv/CV-Fran-Sanchez-Pena-ES.pdf":"cv/CV-Fran-Sanchez-Pena-EN.pdf";
+ document.getElementById("cvlink").href=cv;document.getElementById("cvlink2").href=cv;
+ document.title=l==="es"?"Fran Sánchez Peña · Project Manager y Scrum Master":"Fran Sánchez Peña · Project Manager & Scrum Master";
+ try{localStorage.setItem("lang",l)}catch(e){}
+ renderGantt();
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(renderGantt,150)});
+let init="es";try{init=localStorage.getItem("lang")||((navigator.language||"es").startsWith("es")?"es":"en")}catch(e){}
+setLang(init);
+</script>
+</body>
+</html>
