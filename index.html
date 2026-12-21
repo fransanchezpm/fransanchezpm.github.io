@@ -241,31 +241,90 @@ main{counter-reset:section}
 .numbers span{display:block;line-height:1.55;max-width:34ch}
 .numbers b{margin-bottom:10px}
 @media(max-width:540px){.numbers{grid-template-columns:1fr;gap:0}.numbers div{display:grid;grid-template-columns:85px 1fr;gap:10px;border-bottom:1px solid #ffffff20}.numbers b{font-size:21px}}
+.dark{--paper:#0e1e30;--white:#152b40;--navy:#edf6ff;--navy-2:#ccdbea;--line:#364c61;--slate:#adbed0;--teal:#68efd0;color-scheme:dark}
+.dark .bar.navy{background:#7fa8f9}.dark .tog{background:#1b344c}.dark .contact .btn:hover{color:#071322}
+.dark .proj details[open] .tog:before{background:#071322}
+.fsp{font:bold 14px monospace;letter-spacing:-1px;color:var(--mint);border:1px solid #68f2cf66;border-radius:8px;padding:7px;animation:rise .75s}
+#theme{color:white;background:none;border:0;cursor:pointer;font-size:23px}
+.nav{gap:16px}.nav ul{gap:18px}.nav a[aria-current]{color:var(--mint);text-decoration:underline;text-underline-offset:7px}
+.hero{position:relative;isolation:isolate}.routes{position:absolute;inset:0;width:100%;height:100%;z-index:-1;stroke:#8ad6e515;fill:none;pointer-events:none}
+.routes path+path{stroke:#68f2cf60;stroke-dasharray:70 1200;animation:route 4s ease-out forwards}
+@keyframes route{to{stroke-dashoffset:-1250;opacity:0}}
+.try{display:block;color:var(--mint);font-size:14px;margin-top:8px;text-underline-offset:4px}
+#dock{position:fixed;right:16px;bottom:18px;background:var(--mint);color:#071322;font-weight:700;text-decoration:none;padding:10px 16px;border-radius:30px;box-shadow:0 6px 25px #0003;z-index:10}
+.result{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--white);font-size:15px;margin-bottom:20px}
+.compare>div{display:grid;grid-template-columns:55px 1fr 40px;align-items:center;margin:10px 0}
+.compare i,.nine i{height:13px;border-radius:3px;background:var(--teal);animation:draw .9s;transform-origin:left}
+.compare div:first-of-type i{background:#8198b0}.compare div+div i{width:5%}.compare b{text-align:right}
+.compare strong{color:var(--teal)}.nine{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:10px}
+[data-i18n=side]{margin:32px 0 15px;color:var(--teal)}
+.choices details,.stack>div{border-top:1px solid var(--line);padding:19px 0}
+.choices summary,#lab summary{cursor:pointer;font-weight:650}.choices p{padding:12px 0;color:var(--navy-2)}
+.princ{margin-top:32px}.stack h3{color:var(--teal);font-size:16px}
+#lab{background:#091b2d;color:white;border-radius:22px;padding:clamp(18px,4vw,48px);margin-top:72px}
+#lab h2{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;margin-top:8px}
+#labIntro,#lab small,#lab p,#summary,#resource{color:#b9cddd;font-size:15px}
+#events{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+#lab button{border:1px solid #486077;border-radius:9px;color:white;background:#112940;padding:11px 14px;font:600 14px var(--f);cursor:pointer}
+#lab button:hover{border-color:var(--mint)}
+#events button[aria-pressed=true],#lab #mitigate{background:var(--mint);color:#071322}
+.simBody{display:grid;grid-template-columns:1.9fr 1fr;gap:4%}
+#summary{display:grid;grid-template-columns:repeat(3,1fr);font-size:13px;padding:15px 0;border-block:1px solid #304658}
+#summary b{display:block;font-size:clamp(19px,2.1vw,30px);color:white;line-height:1.4}
+#summary .warn{color:#ffb573}
+#chart{margin:24px 0 12px;--label:120px}
+.track{display:grid;grid-template-columns:var(--label) 1fr;align-items:center;font-size:14px}
+.track div{position:relative;height:41px;background:repeating-linear-gradient(90deg,#ffffff22 0 1px,transparent 1px 20%);border-right:1px solid #ffffff22}
+.track i{position:absolute;top:10px;background:#95caff;color:#061a2b;border-radius:4px;text-align:center;font:700 12px/21px monospace;animation:draw .35s;transform-origin:left}
+.track .critical{background:var(--mint)}.track em{position:absolute;height:100%;border-left:1px dashed white}
+.scale{display:flex;justify-content:space-between;margin-left:var(--label);font:12px monospace;color:#cad9e6}
+#lab aside{background:#132d44;border-radius:14px;padding:20px}#lab aside p{margin:8px 0 16px}
+#lab details{border-top:1px solid #304658;margin-top:24px;padding-top:16px}#lab details p{margin-top:12px}
+#resource{margin-top:18px;font-size:14px}#resource div{margin-top:7px}progress{width:100%;height:8px;display:block;accent-color:var(--mint)}
+@media(max-width:1080px){.nav ul{display:none}.lang{margin-left:auto}#menu{display:block;color:white;background:none;border:0;font:22px sans-serif;cursor:pointer}.nav ul.expanded{position:absolute;display:grid;top:100%;left:0;right:0;background:var(--ink);padding:16px 24px;max-height:75vh;overflow:auto}.simBody{grid-template-columns:1fr;gap:22px}}
+@media(max-width:620px){.nav{gap:9px}.brand{font-size:13px}.fsp{font-size:12px;padding:5px}#lab{margin-inline:-10px}#chart{--label:93px}.track{font-size:12px}#summary{font-size:11px}#summary b{font-size:17px}#lab button{padding:9px;font-size:13px}.compare>div{grid-template-columns:48px 1fr 40px}.proj .body>*{min-width:0}.sec-grid>*{min-width:0}footer{padding-bottom:60px}}
+@media(max-width:380px){.brand{font-size:0;gap:0}.fsp{font-size:15px}}
+#lab.rise{animation:none}
+.track i{z-index:1}
+.stack h3:before{content:'◈';margin-right:12px}
+.stack div:nth-child(2) h3:before{content:'▥'}
+.stack div:nth-child(3) h3:before{content:'✦'}
+@media(max-width:620px){#dock{right:7px;bottom:7px;font-size:12px;padding:8px 10px}.nav ul.expanded{gap:2px}}
+@media(min-width:1081px) and (max-width:1180px){.nav ul{gap:12px}.nav ul a{font-size:14px}}
 </style>
+<link rel="canonical" href="https://fransanchezpm.github.io/">
+<meta property="og:url" content="https://fransanchezpm.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fran Sánchez Peña · Technical Project Manager">
+<meta property="og:description" content="Ingeniería aeroespacial, automatización y gestión de software. Explora casos reales y prueba el simulador de planificación.">
+<meta property="og:image" content="https://fransanchezpm.github.io/assets/portfolio-v3.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fran Sánchez Peña · Technical Project Manager · Aerospace &amp; Software">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
 
 <header class="top">
   <nav class="wrap nav" aria-label="Principal">
-    <a class="brand" href="#inicio"><img src="assets/simbolo.png" alt="" width="26" height="27">Fran Sánchez Peña</a>
+    <a class="brand" href="#inicio"><span class="fsp" aria-hidden="true">FSP</span>Fran Sánchez Peña</a>
     <ul id="destinations">
       <li><a href="#sobre-mi" data-i18n="nav_about">Sobre mí</a></li>
       <li><a href="#experiencia" data-i18n="nav_exp">Experiencia</a></li>
       <li><a href="#proyectos" data-i18n="nav_proj">Proyectos</a></li>
-      <li><a href="#formacion" data-i18n="nav_edu">Formación</a></li>
+      <li><a href="#lab" data-i18n="navLab">Simulador</a></li><li><a href="#formacion" data-i18n="nav_edu">Formación</a></li>
       <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
     </ul>
     <div class="lang" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="es" aria-pressed="true">ES</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-  <button id="menu" aria-label="Menú / Menu" aria-controls="destinations" aria-expanded="false">☰</button></nav>
+  <button id="theme" title="Tema / Theme" type="button" aria-label="Cambiar tema / Toggle theme">◐</button><button id="menu" aria-label="Menú / Menu" aria-controls="destinations" aria-expanded="false">☰</button></nav>
 </header>
 
 <main id="main">
 
-  <section class="hero" id="inicio"><div class="wrap"><div class="split"><div class="intro">
+  <section class="hero" id="inicio"><div class="wrap"><svg class="routes" viewBox="0 0 1200 560" preserveAspectRatio="none" aria-hidden="true"><path d="M0 65 H390 Q420 65 440 85 L535 180 H1200 M0 495 H430 L515 410 H1100 L1200 310 M510 0 V120 L620 230 H1200"/><path d="M0 65 H390 Q420 65 440 85 L535 180 H1200 M0 495 H430 L515 410 H1100 L1200 310"/></svg><div class="split"><div class="intro">
     <p class="hello">Technical Project Manager</p>
     <h1><span>Fran</span> <span>Sánchez Peña</span></h1>
     <p class="tagline" data-i18n="tagline">Automaticé la replanificación de software y pasé de dedicarle unas 20 horas semanales a solo 1. Hoy, otros project managers también usan la herramienta.</p>
@@ -290,7 +349,7 @@ main{counter-reset:section}
       <label for="delay"><span data-i18n="shift">Retraso de la revisión</span><b id="delta"></b></label>
       <input id="delay" type="range" min="0" max="8" value="4">
       <output for="delay" id="impact" aria-live="polite"></output>
-      <small data-i18n="fiction">Datos ficticios · Días laborables</small>
+      <small data-i18n="fiction">Datos ficticios · Días laborables</small><a class="try" href="#lab" data-i18n="tryLab">Probar los cinco escenarios ↘</a>
     </div>
     </div><div class="numbers">
           <div><b>−95%</b><span data-i18n="n4">Tiempo dedicado a replanificar. Estimo que recupero 19 horas por semana.</span></div>
@@ -300,16 +359,7 @@ main{counter-reset:section}
           
         </div></div></section>
 <div class="wrap">
-  <section class="plan" aria-labelledby="plan-title">
-    <div class="plan-head">
-      <h2 id="plan-title" data-i18n="plan_title">Mi trayectoria, planificada como un proyecto</h2>
-      <p data-i18n="plan_hint">Pulsa una barra o un hito para ver el detalle.</p>
-    </div>
-    <div class="gantt-scroll">
-      <div class="gantt" id="gantt"></div>
-    </div>
-    <div class="g-detail" id="gdetail" aria-live="polite"></div>
-  </section>
+  
 
   <section class="block" id="sobre-mi">
     <div class="sec-grid">
@@ -327,16 +377,15 @@ main{counter-reset:section}
       <div><dt data-i18n="f2t">Disponibilidad</dt><dd data-i18n="f2">Málaga · Híbrido o remoto desde España para Europa</dd></div>
       <div><dt data-i18n="f3t">Automatización</dt><dd data-i18n="f3">Jira, BigPicture e IA aplicada</dd></div>
       <div><dt data-i18n="f4t">Idiomas</dt><dd data-i18n="f4">Español nativo, inglés C1+</dd></div>
-    </dl><section class="block" aria-labelledby="how-t">
-    <div class="sec-grid">
-      <h2 class="sec" id="how-t" data-i18n="how_t">Cómo trabajo</h2>
-      <div class="princ">
-        <div><h3 data-i18n="p1t">Reglas antes que urgencias</h3><p data-i18n="p1">Sin autoridad jerárquica, un plan solo se sostiene si las reglas están acordadas antes de que llegue la primera urgencia: un canal de entrada, criterios claros y quién decide qué.</p></div>
-        <div><h3 data-i18n="p2t">Los datos, a la vista de todos</h3><p data-i18n="p2">Reporting estandarizado y desviaciones visibles a tiempo. Un problema que llega con su impacto analizado y con alternativas se resuelve; uno que llega tarde, se sufre.</p></div>
-        <div><h3 data-i18n="p3t">El método se adapta al equipo</h3><p data-i18n="p3">Scrum para software, Kanban para el laboratorio, fases con puertas de decisión para hardware. No impongo un marco: elijo el que encaja con cómo trabaja cada disciplina.</p></div>
-        <div><h3 data-i18n="p4t">La IA como herramienta de PM</h3><p data-i18n="p4">Construyo con IA las herramientas que me faltan: radares de desviación con datos de Jira en vivo o motores de planificación por capacidad real.</p></div>
-      </div>
+    </dl><section class="plan" aria-labelledby="plan-title">
+    <div class="plan-head">
+      <h2 id="plan-title" data-i18n="plan_title">Mi trayectoria, planificada como un proyecto</h2>
+      <p data-i18n="plan_hint">Pulsa una barra o un hito para ver el detalle.</p>
     </div>
+    <div class="gantt-scroll">
+      <div class="gantt" id="gantt"></div>
+    </div>
+    <div class="g-detail" id="gdetail" aria-live="polite"></div>
   </section>
 
   <section class="block" id="experiencia">
@@ -373,13 +422,13 @@ main{counter-reset:section}
 
   <section class="block" id="proyectos">
     <div class="sec-grid">
-      <h2 class="sec" data-i18n="proj_t">Proyectos</h2>
+      <h2 class="sec" data-i18n="proj_t">Casos y proyectos</h2>
       <div>
         <div class="proj"><details open>
           <summary><div><h3 data-i18n="pr3t">Planificación de software y alertas en Jira</h3><p data-i18n="pr3s">Uso interno, 2026</p></div><span class="tog" aria-hidden="true"></span></summary>
           <div class="body">
             <div>
-              <p data-i18n="pr3a">Antes dedicaba aproximadamente la mitad de mi semana de 40 horas a replanificar. Con Claude desarrollé un motor que genera el Gantt de software según la capacidad del equipo. Ahora dedico alrededor de una hora semanal a esa tarea. Otros responsables de proyecto también utilizan la herramienta. El ahorro estimado de 19 horas semanales corresponde a mi trabajo.</p>
+              <div class="result"><figure class="compare"><figcaption data-i18n="estimate">Mi tiempo semanal de replanificación · Estimación</figcaption><div><span data-i18n="before">Antes</span><i></i><b>20 h</b></div><div><span data-i18n="after">Ahora</span><i></i><b>1 h</b></div><strong data-i18n="saved">≈19 horas recuperadas por semana</strong></figure></div><p data-i18n="pr3a">Pasé de ajustar fechas manualmente a generar el Gantt de software según la capacidad del equipo. Desarrollé el motor con Claude y creé un sistema de alertas que señala desviaciones en Jira en tiempo real. Otros PM también usan el planificador.</p>
               <p><a href="#scenario" data-i18n="pr3b">En el simulador de portada puedes probar un caso ficticio de una revisión que bloquea la siguiente fase.</a></p>
 
             </div>
@@ -393,7 +442,7 @@ main{counter-reset:section}
           <summary><div><h3 data-i18n="pr2t">Gobierno de la demanda multidepartamental</h3><p data-i18n="pr2s">Clue Technologies, 2026</p></div><span class="tog" aria-hidden="true"></span></summary>
           <div class="body">
             <div>
-              <p data-i18n="pr2a">Los programas pedían trabajo directamente a los ingenieros, por pasillo o por correo. Las prioridades cambiaban cada semana y los retrasos se imputaban al equipo equivocado.</p>
+              <div class="result"><strong data-i18n="intake">5 departamentos · 1 canal de entrada · ~40 personas</strong></div><p data-i18n="pr2a">Las peticiones llegaban directamente a los ingenieros por distintos canales. Cuando dos programas necesitaban al mismo especialista, resultaba difícil saber qué entrega se retrasaría.</p>
               <p data-i18n="pr2b">Centralicé las solicitudes en Jira y definí los criterios de entrada y las responsabilidades con una matriz RACI. El comité de programas puede ver qué entregas se verían afectadas antes de aprobar una urgencia.</p>
             </div>
             <dl class="meta">
@@ -407,8 +456,8 @@ main{counter-reset:section}
           <summary><div><h3>BlueSIM</h3><p data-i18n="pr1s">I+D en IA con financiación europea, 2025</p></div><span class="tog" aria-hidden="true"></span></summary>
           <div class="body">
             <div>
-              <p data-i18n="pr1a">Plataforma de entrenamiento sintético para vehículos marinos autónomos: datasets realistas y trazables para entrenar algoritmos de Deep Learning y Deep Reinforcement Learning.</p>
-              <p data-i18n="pr1b">Como PM del consorcio llevé el seguimiento de hitos y entregables de todos los socios, las evidencias para la justificación técnica y económica, los informes al ministerio y la preparación para auditorías. Gestioné retrasos de socios y cambios de alcance en pleno desarrollo, y cerramos con el 100% de los paquetes de trabajo en plazo.</p>
+              <div class="result"><strong data-i18n="done">9 de 9 paquetes entregados en plazo</strong><div class="nine" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><p data-i18n="pr1a">Plataforma de entrenamiento sintético para vehículos marinos autónomos: datasets realistas y trazables para entrenar algoritmos de Deep Learning y Deep Reinforcement Learning.</p>
+              <p data-i18n="pr1b">Cuando se retrasaron entregas de socios y cambió el alcance, coordiné los hitos de las cinco organizaciones y preparé la justificación técnica y económica para el ministerio. Cerramos los nueve paquetes en plazo.</p>
             </div>
             <dl class="meta">
               <dt data-i18n="m_fund">Financiación</dt><dd data-i18n="pr1f">PERTE Naval, PRTR, NextGenerationEU</dd>
@@ -418,7 +467,7 @@ main{counter-reset:section}
           </div>
         </details></div>
 
-        <div class="proj"><details>
+        <h3 data-i18n="side">Proyectos propios y académicos</h3><div class="proj"><details>
           <summary><div><h3>CUBO</h3><p data-i18n="pr4s">Proyecto propio, 2026</p></div><span class="tog" aria-hidden="true"></span></summary>
           <div class="body">
             <div>
@@ -445,7 +494,24 @@ main{counter-reset:section}
     </div>
   </section>
 
-  <section class="block" id="formacion">
+  <section id="lab" class="block">
+<div class="cap">PM Playground</div>
+<h2 id="labTitle"></h2>
+<p id="labIntro"></p>
+<div id="events"></div>
+<div class="simBody"><div><div id="summary" aria-live="polite"></div><div id="chart"></div><small id="key"></small></div>
+<aside><h3 id="option"></h3><p id="reason"></p><button id="mitigate" aria-pressed="false"></button><div id="resource"></div></aside></div>
+<details><summary id="calc"></summary><p id="formula"></p></details>
+</section>
+<section class="block" aria-labelledby="how-t">
+    <div class="sec-grid">
+      <h2 class="sec" id="how-t" data-i18n="how_t">Cómo decido</h2>
+      <div><div class="choices"><details><summary><span data-i18n="q0">Dos programas necesitan al mismo especialista</span></summary><p data-i18n="ans0">Comparo el margen de cada hito y compruebo si hay otro revisor cualificado. Si una entrega admite dos días de espera y la otra se bloquea hoy, propongo atender primero la segunda. Acuerdo el cambio con ambos responsables y actualizo Jira.</p></details><details><summary><span data-i18n="q1">Una urgencia interrumpe el sprint</span></summary><p data-i18n="ans1">Pido el plazo y la consecuencia de esperar. Identifico la tarea que habría que desplazar, calculo el impacto y llevo ambas opciones a los responsables. Registro la decisión y comunico la nueva fecha al equipo afectado.</p></details><details><summary><span data-i18n="q2">El cliente adelanta una entrega</span></summary><p data-i18n="ans2">Reviso el camino crítico y qué tareas se pueden solapar. Comparo una entrega parcial con un refuerzo temporal, manteniendo las revisiones obligatorias. Confirmo el alcance y la fecha con el cliente antes de modificar el plan.</p></details></div></div></div><div class="princ">
+        <div><h3 data-i18n="p1t">Reglas antes que urgencias</h3><p data-i18n="p1">Sin autoridad jerárquica, un plan solo se sostiene si las reglas están acordadas antes de que llegue la primera urgencia: un canal de entrada, criterios claros y quién decide qué.</p></div>
+        <div><h3 data-i18n="p2t">Los datos, a la vista de todos</h3><p data-i18n="p2">Reporting estandarizado y desviaciones visibles a tiempo. Un problema que llega con su impacto analizado y con alternativas se resuelve; uno que llega tarde, se sufre.</p></div>
+        <div><h3 data-i18n="p3t">El método se adapta al equipo</h3><p data-i18n="p3">Scrum para software, Kanban para el laboratorio, fases con puertas de decisión para hardware. No impongo un marco: elijo el que encaja con cómo trabaja cada disciplina.</p></div>
+        <div><h3 data-i18n="p4t">La IA como herramienta de PM</h3><p data-i18n="p4">Construyo con IA las herramientas que me faltan: radares de desviación con datos de Jira en vivo o motores de planificación por capacidad real.</p></div>
+      </div></section><section class="block"><div class="sec-grid"><h2 class="sec" data-i18n="stack">Herramientas</h2><div class="stack"><div><h3 data-i18n="stack0">Planificación y equipo</h3><p>Jira · BigPicture · Confluence · Notion · GitHub</p></div><div><h3 data-i18n="stack1">Análisis y seguimiento</h3><p>Power BI · Excel · Google Sheets</p></div><div><h3 data-i18n="stack2">IA y automatización</h3><p>Claude · ChatGPT · Gemini</p></div></div></div></section><section class="block" id="formacion">
     <div class="sec-grid">
       <h2 class="sec" data-i18n="edu_t">Formación</h2>
       <div>
@@ -456,10 +522,7 @@ main{counter-reset:section}
           <li><div><b>Scrum Master Professional Certificate (SMPC)</b><small>CertiProf</small></div><span class="yr"></span></li>
           <li><div><b>Project Management Fundamentals</b><small>Coursera</small></div><span class="yr"></span></li>
         </ul>
-        <div class="tools">
-          <h3 data-i18n="tools_t">Herramientas que uso a diario</h3>
-          <div class="tags"><span>Jira</span><span>BigPicture</span><span>Confluence</span><span>Power BI</span><span>Excel / Google Sheets</span><span>Notion</span><span>Claude</span><span>ChatGPT</span><span>Gemini</span></div>
-        </div>
+        
       </div>
     </div>
   </section>
@@ -478,20 +541,20 @@ main{counter-reset:section}
     <a class="btn" id="cvlink2" href="cv/CV-Fran-Sanchez-Pena-ES.pdf" download data-i18n="cta_cv">Descargar CV (PDF)</a>
   </div>
 </section>
-</main>
+</main><a id="dock" download href="cv/CV-Fran-Sanchez-Pena-ES.pdf" aria-label="Descargar CV / Download CV">CV ↓</a>
 
 <footer><div class="wrap"><span>© 2026 Fran Sánchez Peña</span><span data-i18n="foot">Málaga, España</span></div></footer>
 
 <script>
 const T={
-en:{skip:"Skip to content",nav_about:"About",nav_exp:"Experience",nav_proj:"Projects",nav_edu:"Education",nav_contact:"Contact",
+en:{"navLab": "Simulator", "tryLab": "Try all five scenarios ↘", "estimate": "My weekly rescheduling time · Estimate", "before": "Before", "after": "Now", "saved": "≈19 hours saved per week", "intake": "5 departments · 1 intake channel · ~40 people", "done": "9 of 9 work packages delivered on time", "side": "Independent and academic projects", "q0": "Two programs need the same specialist", "ans0": "I check milestone slack and look for another qualified reviewer. If one delivery can wait two days and the other is blocked today, I recommend prioritizing the second. I agree on the change with both leads and update Jira.", "q1": "An urgent request interrupts the sprint", "ans1": "I ask for the deadline and the cost of waiting. I identify the task that would move, estimate the impact and present both options to the leads. I record the decision and share the new date with the affected team.", "q2": "A customer brings a deadline forward", "ans2": "I review the critical path and check which tasks can overlap. I compare a phased delivery with temporary staffing while keeping mandatory reviews. I confirm scope and dates with the customer before changing the schedule.", "stack": "Tools", "stack0": "Planning and collaboration", "stack1": "Analysis and reporting", "stack2": "AI and automation",skip:"Skip to content",nav_about:"About",nav_exp:"Experience",nav_proj:"Projects",nav_edu:"Education",nav_contact:"Contact",
 sim:"Interactive simulation",question:"Will we deliver on time?",design:"Design",review:"Review",build:"Development",ship:"Delivery",shift:"Review delay",fiction:"Sample data · Working days",delay:"Review delay in working days",baseline:"10-day plan · 2 days of slack",hello:"Hi, I'm",tagline:"I automated software rescheduling and cut my planning time from about 20 hours a week to just one. Other project managers now use the tool too.",
 f1t:"Focus",f1:"Capacity planning and delivery",f2t:"Location",f2:"Málaga · Hybrid locally or remote from Spain for European teams",f3t:"Automation",f3:"Jira, BigPicture and applied AI",f4t:"Languages",f4:"Native Spanish, C1+ English",
 cta_cv:"Download CV (PDF)",cta_write:"Get in touch",plan_title:"My career, planned like a project",plan_hint:"Click a bar or a milestone to see the details.",
 about_t:"About me",about_1:"I coordinate the portfolio of five engineering departments at Clue Technologies, part of the Indra Group: around 40 people working in parallel on Airbus and Indra aerospace programs.",
 about_2:"When two programs need the same specialist, I compare how each option affects milestones and agree on priorities with program leads.",
 about_3:"Before that I was consortium PM of BlueSIM, an R&D project funded by NextGenerationEU. I'm an Industrial Organization Engineer with a Master's in Project Management and Applied AI and a certified Scrum Master, and I use AI every day to build my own management tools.",
-how_t:"How I work",p1t:"Rules before emergencies",p1:"Without formal authority, a plan only holds if the rules are agreed before the first emergency arrives: one intake channel, clear criteria and who decides what.",
+how_t:"How I decide",p1t:"Rules before emergencies",p1:"Without formal authority, a plan only holds if the rules are agreed before the first emergency arrives: one intake channel, clear criteria and who decides what.",
 p2t:"Data everyone can see",p2:"Standardized reporting and deviations surfaced in time. A problem that arrives with its impact analyzed and options on the table gets solved; one that arrives late gets suffered.",
 p3t:"The method fits the team",p3:"Scrum for software, Kanban for the lab, gated phases for hardware. I don't impose a framework: I pick the one that fits how each discipline works.",
 p4t:"AI as a PM tool",p4:"I use AI to build the tools I'm missing: deviation radars on live Jira data and planning engines driven by real capacity.",
@@ -505,16 +568,16 @@ st2:"Innovation and client projects<span>Mar 2025 – Dec 2025</span>",
 st2a:"I coordinated five organizations on BlueSIM (PERTE Naval). Despite partner delays and scope changes, we delivered all nine work packages on time. I prepared technical and financial reports for the ministry.",
 st2b:"I managed an Airbus project in Test Means where the team met 100% of milestones.",
 n1:"I coordinated five organizations to deliver all nine BlueSIM work packages on time.",n2:"We met every milestone on the Airbus project I managed in Test Means.",n3v:"1 channel",n3:"I brought requests across five departments into one Jira workflow so we could assess the impact before changing priorities.",n4:"Time spent rescheduling. I save an estimated 19 hours each week.",
-proj_t:"Projects",pr1s:"EU-funded AI R&D, 2025",
+proj_t:"Case studies",pr1s:"EU-funded AI R&D, 2025",
 pr1a:"A synthetic training platform for autonomous marine vehicles: realistic, traceable datasets to train Deep Learning and Deep Reinforcement Learning algorithms.",
-pr1b:"As consortium PM I tracked milestones and deliverables across all partners, gathered the evidence for technical and financial reporting, prepared reports for the ministry and kept the project audit-ready. I handled partner delays and mid-development scope changes, and we closed with 100% of work packages on time.",
+pr1b:"When partner deliveries slipped and scope changed, I coordinated milestones across five organizations and prepared technical and financial reports for the ministry. We delivered all nine work packages on time.",
 m_fund:"Funding",pr1f:"Naval PERTE, Spanish Recovery Plan, NextGenerationEU",m_part:"Partners",m_tools:"Area",m_scope:"Scope",tg_cons:"Consortium",tg_just:"Funding compliance",
 pr2t:"Cross-department demand governance",pr2s:"Clue Technologies, 2026",
-pr2a:"Programs asked engineers for work directly, in the corridor or by email. Priorities shifted every week and delays were blamed on the wrong team.",
+pr2a:"Requests reached engineers through several channels. When two programs needed the same specialist, it was difficult to tell which delivery would slip.",
 pr2b:"I centralized intake in Jira and defined entry criteria and responsibilities using a RACI matrix. The program committee can now see which deliveries would be affected before approving an urgent request.",
 pr2f:"5 departments, ~40 people",
 pr3t:"Software scheduling and Jira alerts",pr3s:"Internal use, 2026",
-pr3a:"I used to spend about half of my 40-hour workweek rescheduling software tasks. With Claude, I built a tool that generates a Gantt chart based on team capacity. I now spend about one hour a week rescheduling. Other project managers also use the tool. The estimated 19 hours saved per week reflect my own work.",
+pr3a:"I replaced manual date adjustments with a software schedule based on team capacity. I built the scheduler with Claude and created a real-time monitor that flags deviations in Jira. Other PMs now use the scheduler too.",
 pr3b:"Try the interactive example at the top of the page to see how a required review can block the next phase.",tg_plan:"Planning",
 pr4s:"Own venture, 2026",pr4a:"A dashboard service for inventory, stock and purchasing aimed at local retailers. I assess businesses with low digital maturity, pick the use case with the clearest return and design something the shop owner will actually use.",tg_ent:"Entrepreneurship",tg_ret:"Retail",
 pr5s:"Master's final project, ESDEN, 2026",pr5a:"An AI-enabled SaaS platform for digital marketing agencies. I built the full business case (NPV, IRR, payback and sensitivity analysis), the project charter and the management plan, using a hybrid lifecycle of gated phases and Scrum sprints.",
@@ -584,14 +647,79 @@ function setLang(l){
  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=T[l][el.dataset.i18n];if(v!==undefined)el.innerHTML=v;});
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
  const cv=l==="es"?"cv/CV-Fran-Sanchez-Pena-ES.pdf":"cv/CV-Fran-Sanchez-Pena-EN.pdf";
- document.getElementById("cvlink").href=cv;document.getElementById("cvlink2").href=cv;
+ document.getElementById("cvlink").href=cv;document.getElementById("cvlink2").href=cv;document.querySelector("#dock").href=cv;
  document.title=l==="es"?"Fran Sánchez Peña · Technical Project Manager":"Fran Sánchez Peña · Technical Project Manager";
  try{localStorage.setItem("lang",l)}catch(e){}
- renderGantt();
+ renderGantt();drawLab();
 }
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(renderGantt,150)});
 let init="es";try{init=localStorage.getItem("lang")||((navigator.language||"es").startsWith("es")?"es":"en")}catch(e){}
+const el=id=>document.getElementById(id);
+let eventIndex=0,mitigated=false;
+const tr=(a,b)=>lang==='en'?b:a;
+function drawLab(){
+ const names=[tr('Baja de 10 días','10-day absence'),tr('Entrega adelantada','Earlier deadline'),tr('Incidencia crítica','Critical issue'),tr('Nuevo desarrollador','New developer'),tr('Revisión bloqueada','Blocked review')];
+ el('labTitle').textContent=tr('¿Qué cambiarías del plan?','What would you change?');
+ el('labIntro').textContent=tr('Proyecto ficticio de software · 15 días laborables · Presupuesto de 8.400 €','Fictional software project · 15 working days · €8,400 budget');
+ if(!el('events').children.length) names.forEach((name,i)=>{
+  const b=document.createElement('button');b.onclick=()=>{eventIndex=i;mitigated=false;drawLab()};el('events').append(b)
+ });
+ [...el('events').children].forEach((b,i)=>{b.textContent=names[i];b.setAttribute('aria-pressed',i===eventIndex)});
+ const i=eventIndex,m=mitigated;
+ const goal=i===1?12:15;
+ const devWait=i===0?(m?1:10):0, reviewWait=i===4?(m?1:5):0;
+ const extra=i===2&&!m?4:0, pair=i===1&&m||i===3&&!m;
+ const start=3+devWait,dev=pair?4:8+extra,review=start+dev+reviewWait;
+ const docs=i===3&&m?4:6,finish=Math.max(review+2,3+docs)+2;
+ const premium=m?[800,400,400,0,200][i]:i===3?400:0;
+ const work=3+8+docs+2+2+(i===2?4:0),cost=400*work+premium;
+ const money=x=>new Intl.NumberFormat(lang==='es'?'es-ES':'en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(x);
+ const diff=finish-goal,delta=cost-8400;
+ const signed=x=>x>0?'+'+x:x;
+ const data=[[tr('Entrega','Delivery'),'D'+finish,tr('Objetivo D','Target D')+goal],[tr('Desvío','Variance'),signed(diff)+' d',diff===0?tr('En plazo','On time'):diff>0?tr('Retraso','Late'):tr('Adelanto','Early')],[tr('Coste','Cost'),money(cost),(delta>0?'+':'')+money(delta)]];
+ el('summary').innerHTML=data.map(([a,b,c],j)=>'<div>'+a+'<b class="'+(j===1&&diff>0?'warn':'')+'">'+b+'</b>'+c+'</div>').join('');
+ const rows=[[tr('Diseño','Design'),0,3,true],[tr('Desarrollo','Development'),start,dev-extra,true],[tr('Documentación','Documentation'),3,docs,false],[tr('Revisión','Review'),review,2,true],[tr('Pruebas','Testing'),finish-2,2,true]];
+ if(i===2) rows.splice(2,0,[tr('Incidencia','Issue'),m?3:11,4,!m]);
+ el('chart').innerHTML=rows.map(([name,a,d,crit])=>'<div class="track"><span>'+name+'</span><div><i style="left:'+a*4+'%;width:'+d*4+'%" class="'+(crit?'critical':'')+'">'+d+'</i><em style="left:'+goal*4+'%"></em></div></div>').join('')+'<div class="scale">'+[0,5,10,15,20,25].map(x=>'<span>'+x+'</span>').join('')+'</div>';
+ el('key').textContent=tr('Verde · Camino crítico   /   Azul · En paralelo   /   Línea · Objetivo','Mint · Critical path   /   Blue · Parallel work   /   Line · Target');
+ el('option').textContent=tr('Decisión','Decision');
+ el('reason').textContent=[
+ tr('El desarrollador falta 10 días desde el inicio de su tarea. Un sustituto puede empezar tras un día de espera.','The developer is unavailable for 10 days from task start. A substitute can start after one day.'),
+ tr('El cliente pide adelantar tres días. Un segundo desarrollador puede dividir el trabajo en dos partes iguales.','The customer needs delivery three days earlier. A second developer can split the work equally.'),
+ tr('Antes de la revisión aparecen cuatro días de trabajo adicional. Un especialista puede resolver la incidencia en paralelo desde el día 3.','Four days of extra work must be completed before review. A specialist can handle it in parallel from day 3.'),
+ tr('Dos desarrolladores comparten el trabajo. Si basta con cumplir la fecha original, puedes prescindir del refuerzo y reutilizar plantillas para ahorrar dos días de documentación.','Two developers share the work. To meet the original deadline at lower cost, release the extra developer and reuse templates to save two documentation days.'),
+ tr('El revisor no estará disponible durante cinco días. Otro revisor cualificado puede empezar tras un día.','The reviewer is unavailable for five days. Another qualified reviewer can start after one day.')
+ ][i];
+ el('mitigate').textContent=m?tr('Volver al escenario inicial','Undo change'):[tr('Asignar sustituto','Assign substitute'),tr('Reforzar desarrollo','Add developer'),tr('Asignar especialista','Assign specialist'),tr('Reducir coste','Reduce cost'),tr('Cambiar revisor','Switch reviewer')][i];
+ el('mitigate').setAttribute('aria-pressed',m);
+ el('resource').textContent=tr('Jornadas por área','Person-days by area')+' · '+work+' '+tr('en total','total');
+ [[tr('Ingeniería','Engineering'),11+(i===2?4:0)],[tr('Documentación','Documentation'),docs],[tr('Revisión y QA','Review and QA'),4]].forEach(([name,n])=>el('resource').insertAdjacentHTML('beforeend','<div>'+name+' · '+n+'<progress max="'+work+'" value="'+n+'"></progress></div>'));
+ el('calc').textContent=tr('Supuestos y cálculo','Assumptions and calculation');
+ el('formula').textContent=tr('Tras 3 días de diseño, desarrollo y documentación avanzan en paralelo. La revisión requiere el desarrollo y la resolución de incidencias. Las pruebas esperan a la revisión y la documentación. Dos desarrolladores se reparten 8 jornadas en 4 días. Se factura solo trabajo efectivo a 400 €/jornada. El suplemento es de 100 € por jornada de apoyo externo. Escenario actual: ','After 3 days of design, development and documentation run in parallel. Review requires completed development and issue resolution. Testing waits for review and documentation. Two developers split 8 person-days across 4 days. Only active work is billed at €400 per person-day, plus €100 per external support day. Current scenario: ')+work+' × '+money(400)+' + '+money(premium)+' = '+money(cost)+'.';
+}
+el('mitigate').onclick=()=>{mitigated=!mitigated;drawLab()};
+function theme(dark){
+ document.documentElement.classList.toggle('dark',dark);el('theme').textContent=dark?'☀':'☾';el('theme').setAttribute('aria-pressed',dark);
+}
+try{theme(localStorage.getItem('fsp-theme')==='dark')}catch{theme(false)}
+el('theme').onclick=()=>{let d=!document.documentElement.classList.contains('dark');theme(d);try{localStorage.setItem('fsp-theme',d?'dark':'light')}catch{}};
+const anchors=[...document.querySelectorAll('#destinations a')];
+function checkPosition(){
+ let active=anchors.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.38).pop();
+ const end=el('contacto').getBoundingClientRect().top<innerHeight;
+ if(end) active=anchors.at(-1);
+ anchors.forEach(a=>a===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+ el('dock').hidden=(el('lab').getBoundingClientRect().top<innerHeight&&el('lab').getBoundingClientRect().bottom>0)||scrollY<innerHeight*.7||end;
+}
+addEventListener('scroll',checkPosition,{passive:true});addEventListener('resize',checkPosition);checkPosition();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const target=document.querySelector('.numbers b');
+ const count=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){
+ count.disconnect();let start=performance.now();function step(now){let x=Math.min(1,(now-start)/850);target.textContent='−'+Math.round(95*(1-(1-x)**3))+'%';if(x<1)requestAnimationFrame(step)}requestAnimationFrame(step);
+ }});count.observe(target);
+}
+
 setLang(init);
 const menu=document.querySelector('#menu'), links=document.querySelector('#destinations');
 function toggleMenu(open){
