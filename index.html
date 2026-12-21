@@ -238,6 +238,9 @@ main{counter-reset:section}
 .nav ul.expanded a{display:block;padding:10px;border-top:1px solid #ffffff20}
 }
 @media(max-width:360px){.brand img{display:none}.lane span{font-size:10px}.plot{margin-left:34%}.ctas .btn{font-size:13px;padding:12px 9px}}
+.numbers span{display:block;line-height:1.55;max-width:34ch}
+.numbers b{margin-bottom:10px}
+@media(max-width:540px){.numbers{grid-template-columns:1fr;gap:0}.numbers div{display:grid;grid-template-columns:85px 1fr;gap:10px;border-bottom:1px solid #ffffff20}.numbers b{font-size:21px}}
 </style>
 </head>
 <body>
@@ -265,7 +268,7 @@ main{counter-reset:section}
   <section class="hero" id="inicio"><div class="wrap"><div class="split"><div class="intro">
     <p class="hello">Technical Project Manager</p>
     <h1><span>Fran</span> <span>Sánchez Peña</span></h1>
-    <p class="tagline" data-i18n="tagline">Coordino equipos de ingeniería en programas aeroespaciales de Airbus e Indra. Automatizo la planificación de software y el seguimiento de riesgos con Jira e IA.</p>
+    <p class="tagline" data-i18n="tagline">Coordino a unas 40 personas en programas aeroespaciales de Airbus e Indra. Automaticé la creación de planes de software a partir de la capacidad del equipo y la detección de desviaciones en Jira.</p>
     
     <div class="ctas">
       <a class="btn primary" id="cvlink" href="cv/CV-Fran-Sanchez-Pena-ES.pdf" download data-i18n="cta_cv">Descargar CV (PDF)</a>
@@ -290,10 +293,10 @@ main{counter-reset:section}
       <small data-i18n="fiction">Datos ficticios · Días laborables</small>
     </div>
     </div><div class="numbers">
-          <div><b>~40</b><span data-i18n="n1">personas coordinadas</span></div>
-          <div><b>5</b><span data-i18n="n2">departamentos de ingeniería</span></div>
-          <div><b data-i18n="n3v">40.800 h</b><span data-i18n="n3">de línea base en el Pool de SW</span></div>
-          <div><b>100%</b><span data-i18n="n4">paquetes de BlueSIM en plazo</span></div>
+          <div><b>9/9</b><span data-i18n="n1">Coordiné a cinco organizaciones y entregamos los nueve paquetes de trabajo de BlueSIM en plazo.</span></div>
+          <div><b>100 %</b><span data-i18n="n2">Cumplimos todos los hitos del proyecto de Airbus que gestioné en Test Means.</span></div>
+          <div><b data-i18n="n3v">1 canal</b><span data-i18n="n3">Centralicé en Jira las peticiones de cinco departamentos para evaluar su impacto antes de cambiar prioridades.</span></div>
+          <div><b>2</b><span data-i18n="n4">Desarrollé dos herramientas que generan el Gantt de software y detectan desviaciones en tiempo real.</span></div>
         </div></div></section>
 <div class="wrap">
   <section class="plan" aria-labelledby="plan-title">
@@ -347,16 +350,16 @@ main{counter-reset:section}
             <h4 data-i18n="st1">Gestión multidepartamental de ingeniería<span>Ene 2026 – actualidad</span></h4>
             <ul>
               <li data-i18n="st1a">Coordino la cartera de Hardware, Mecánica, RTL/FPGA, Test Means y Software: unas 40 personas para programas de Airbus Defence & Space, Airbus Helicopters e Indra.</li>
-              <li data-i18n="st1b">Desde noviembre de 2026 lidero el Pool transversal de Software: 21 personas, sprints de 2 semanas sobre fases DO-178C y control de valor ganado (EV/SPI).</li>
-              <li data-i18n="st1c">Diseñé un marco de gobierno de la demanda: canal único de peticiones en Jira, Definition of Ready, matriz RACI y comité de alineación de programas.</li>
-              <li data-i18n="st1d">Implanté un protocolo de trabajo no planificado: ninguna urgencia interrumpe una tarea en curso sin un trade-off acordado con los programas afectados.</li>
+              <li data-i18n="st1b">Desde noviembre de 2026 lidero la planificación de 21 personas en Software. Trabajamos en sprints de dos semanas y comparo el avance con una línea base de 40.800 horas mediante valor ganado (EV/SPI) por fases DO-178C.</li>
+              <li data-i18n="st1c">Unifiqué las solicitudes de cinco departamentos en Jira. Definí qué información debe aportar cada programa y quién decide la prioridad de cada petición.</li>
+              <li data-i18n="st1d">Implanté un protocolo para las urgencias. Antes de interrumpir una tarea, los programas afectados acuerdan qué trabajo se aplaza y qué hitos pueden cambiar.</li>
             </ul>
           </div>
           <div class="stage">
             <h4 data-i18n="st2">Proyectos de innovación y cliente<span>Mar 2025 – Dic 2025</span></h4>
             <ul>
-              <li data-i18n="st2a">PM del consorcio BlueSIM (PERTE Naval, NextGenerationEU): 5 organizaciones, 9 paquetes de trabajo y justificación técnica y económica ante el ministerio.</li>
-              <li data-i18n="st2b">Proyecto de Airbus en el departamento de Test Means, con el 100% de los hitos cumplidos.</li>
+              <li data-i18n="st2a">Coordiné a cinco organizaciones en BlueSIM (PERTE Naval). Pese a retrasos de socios y cambios de alcance, entregamos los nueve paquetes en plazo. Preparé la justificación técnica y económica para el ministerio.</li>
+              <li data-i18n="st2b">Gestioné un proyecto de Airbus en Test Means y el equipo cumplió el 100 % de los hitos.</li>
             </ul>
           </div>
         </article>
@@ -374,7 +377,7 @@ main{counter-reset:section}
           <summary><div><h3 data-i18n="pr3t">Planificación de software y alertas en Jira</h3><p data-i18n="pr3s">Uso interno, 2026</p></div><span class="tog" aria-hidden="true"></span></summary>
           <div class="body">
             <div>
-              <p data-i18n="pr3a">Desarrollé dos herramientas con Claude. Una lee Jira en tiempo real para detectar desviaciones antes de cada hito. La otra genera un Gantt de componentes de software a partir de la capacidad disponible del equipo.</p>
+              <p data-i18n="pr3a">Con Claude desarrollé un motor que transforma la capacidad disponible del equipo en un Gantt de componentes de software. También creé un sistema de alertas que lee Jira en tiempo real y señala qué tareas se desvían del plan antes del siguiente hito.</p>
               <p><a href="#scenario" data-i18n="pr3b">En el simulador de portada puedes probar un caso ficticio de una revisión que bloquea la siguiente fase.</a></p>
 
             </div>
@@ -389,7 +392,7 @@ main{counter-reset:section}
           <div class="body">
             <div>
               <p data-i18n="pr2a">Los programas pedían trabajo directamente a los ingenieros, por pasillo o por correo. Las prioridades cambiaban cada semana y los retrasos se imputaban al equipo equivocado.</p>
-              <p data-i18n="pr2b">Diseñé un sistema con un canal único de entrada en Jira, criterios de entrada obligatorios, matriz RACI y un comité de alineación de programas. Ahora cada urgencia llega con su impacto evaluado y cada retraso se imputa a quien lo provoca.</p>
+              <p data-i18n="pr2b">Centralicé las solicitudes en Jira y definí los criterios de entrada y las responsabilidades con una matriz RACI. El comité de programas puede ver qué entregas se verían afectadas antes de aprobar una urgencia.</p>
             </div>
             <dl class="meta">
               <dt data-i18n="m_scope">Alcance</dt><dd data-i18n="pr2f">5 departamentos, ~40 personas</dd>
@@ -480,7 +483,7 @@ main{counter-reset:section}
 <script>
 const T={
 en:{skip:"Skip to content",nav_about:"About",nav_exp:"Experience",nav_proj:"Projects",nav_edu:"Education",nav_contact:"Contact",
-sim:"Interactive simulation",question:"Will we deliver on time?",design:"Design",review:"Review",build:"Development",ship:"Delivery",shift:"Review delay",fiction:"Sample data · Working days",delay:"Review delay in working days",baseline:"10-day plan · 2 days of slack",hello:"Hi, I'm",tagline:"I coordinate engineering teams on Airbus and Indra aerospace programs. I use Jira and AI to automate software scheduling and risk tracking.",
+sim:"Interactive simulation",question:"Will we deliver on time?",design:"Design",review:"Review",build:"Development",ship:"Delivery",shift:"Review delay",fiction:"Sample data · Working days",delay:"Review delay in working days",baseline:"10-day plan · 2 days of slack",hello:"Hi, I'm",tagline:"I coordinate around 40 people across Airbus and Indra aerospace programs. I automated software scheduling based on team capacity and built a tool to flag schedule deviations in Jira.",
 f1t:"Focus",f1:"Capacity planning and delivery",f2t:"Location",f2:"Málaga · Hybrid locally or remote from Spain for European teams",f3t:"Automation",f3:"Jira, BigPicture and applied AI",f4t:"Languages",f4:"Native Spanish, C1+ English",
 cta_cv:"Download CV (PDF)",cta_write:"Get in touch",plan_title:"My career, planned like a project",plan_hint:"Click a bar or a milestone to see the details.",
 about_t:"About me",about_1:"I coordinate the portfolio of five engineering departments at Clue Technologies, part of the Indra Group: around 40 people working in parallel on Airbus and Indra aerospace programs.",
@@ -493,23 +496,23 @@ p4t:"AI as a PM tool",p4:"I use AI to build the tools I'm missing: deviation rad
 exp_t:"Experience",exp_when:"Mar 2025 – present",exp_org:"Clue Technologies (Indra Group), Málaga",
 st1:"Cross-functional engineering management<span>Jan 2026 – present</span>",
 st1a:"I coordinate the Hardware, Mechanics, RTL/FPGA, Test Means and Software portfolio: around 40 people serving Airbus Defence & Space, Airbus Helicopters and Indra programs.",
-st1b:"Since November 2026 I lead the transversal Software Pool: 21 people, 2-week sprints over DO-178C phases and earned value control (EV/SPI).",
-st1c:"I designed a demand governance framework: a single Jira intake channel, Definition of Ready, a RACI matrix and a program alignment board.",
-st1d:"I introduced an unplanned-work protocol: no urgent request interrupts work in progress without a trade-off agreed with the affected programs.",
+st1b:"Since November 2026, I have led planning for a 21-person software team. We work in two-week sprints and I track progress against a 40,800-hour baseline using earned value metrics (EV/SPI) across DO-178C phases.",
+st1c:"I consolidated requests across five departments in Jira and defined what each program must submit and who decides priorities.",
+st1d:"I introduced a process for urgent requests. Before work is interrupted, the affected programs agree on what to defer and which milestones may shift.",
 st2:"Innovation and client projects<span>Mar 2025 – Dec 2025</span>",
-st2a:"Consortium PM of BlueSIM (Naval PERTE, NextGenerationEU): 5 organizations, 9 work packages and technical and financial reporting to the funding ministry.",
-st2b:"Airbus project in the Test Means department, meeting 100% of milestones.",
-n1:"people coordinated",n2:"engineering departments",n3v:"40,800 h",n3:"baseline hours in the SW Pool",n4:"BlueSIM work packages on time",
+st2a:"I coordinated five organizations on BlueSIM (PERTE Naval). Despite partner delays and scope changes, we delivered all nine work packages on time. I prepared technical and financial reports for the ministry.",
+st2b:"I managed an Airbus project in Test Means where the team met 100% of milestones.",
+n1:"I coordinated five organizations to deliver all nine BlueSIM work packages on time.",n2:"We met every milestone on the Airbus project I managed in Test Means.",n3v:"1 channel",n3:"I brought requests across five departments into one Jira workflow so we could assess the impact before changing priorities.",n4:"I built two tools to generate software Gantt charts and flag schedule deviations in real time.",
 proj_t:"Projects",pr1s:"EU-funded AI R&D, 2025",
 pr1a:"A synthetic training platform for autonomous marine vehicles: realistic, traceable datasets to train Deep Learning and Deep Reinforcement Learning algorithms.",
 pr1b:"As consortium PM I tracked milestones and deliverables across all partners, gathered the evidence for technical and financial reporting, prepared reports for the ministry and kept the project audit-ready. I handled partner delays and mid-development scope changes, and we closed with 100% of work packages on time.",
 m_fund:"Funding",pr1f:"Naval PERTE, Spanish Recovery Plan, NextGenerationEU",m_part:"Partners",m_tools:"Area",m_scope:"Scope",tg_cons:"Consortium",tg_just:"Funding compliance",
 pr2t:"Cross-department demand governance",pr2s:"Clue Technologies, 2026",
 pr2a:"Programs asked engineers for work directly, in the corridor or by email. Priorities shifted every week and delays were blamed on the wrong team.",
-pr2b:"I designed a system with a single Jira intake channel, mandatory entry criteria, a RACI matrix and a program alignment board. Now every urgent request arrives with its impact assessed, and every delay is charged to whoever causes it.",
+pr2b:"I centralized intake in Jira and defined entry criteria and responsibilities using a RACI matrix. The program committee can now see which deliveries would be affected before approving an urgent request.",
 pr2f:"5 departments, ~40 people",
 pr3t:"Software scheduling and Jira alerts",pr3s:"Internal use, 2026",
-pr3a:"I built two tools with Claude. One reads live Jira data to flag deviations ahead of milestones. The other generates a Gantt chart for software components based on team capacity.",
+pr3a:"I used Claude to build a scheduling engine that turns available team capacity into a Gantt chart for software components. I also built a live Jira monitor that flags tasks drifting off schedule ahead of the next milestone.",
 pr3b:"Try the interactive example at the top of the page to see how a required review can block the next phase.",tg_plan:"Planning",
 pr4s:"Own venture, 2026",pr4a:"A dashboard service for inventory, stock and purchasing aimed at local retailers. I assess businesses with low digital maturity, pick the use case with the clearest return and design something the shop owner will actually use.",tg_ent:"Entrepreneurship",tg_ret:"Retail",
 pr5s:"Master's final project, ESDEN, 2026",pr5a:"An AI-enabled SaaS platform for digital marketing agencies. I built the full business case (NPV, IRR, payback and sensitivity analysis), the project charter and the management plan, using a hybrid lifecycle of gated phases and Scrum sprints.",
