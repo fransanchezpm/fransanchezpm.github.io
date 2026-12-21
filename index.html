@@ -293,6 +293,37 @@ main{counter-reset:section}
 @media(min-width:1081px) and (max-width:1180px){.nav ul{gap:12px}.nav ul a{font-size:14px}}
 @media(max-width:540px){.numbers div:first-child b{white-space:normal;line-height:1.15}}
 @media(min-width:821px){.numbers b[data-i18n=saving]{font-size:clamp(22px,2.4vw,32px)}}
+#engine .eyebrow,.abilities small{font:600 12px monospace;color:var(--teal);letter-spacing:.08em;text-transform:uppercase}
+#engine h3,#assignment h3{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.035em;margin:12px 0 18px}
+#engine p{color:var(--navy-2);margin:10px 0}
+#engine a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+.abilities,#people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+.abilities>div{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:15px;overflow-wrap:anywhere}
+.abilities h4{line-height:1.25;margin-top:8px}.abilities p{font-size:15px}
+#flow{border-block:1px solid var(--line);padding:16px 0;margin:20px 0}
+#flow summary{cursor:pointer;font-weight:650}
+#flow ol{list-style:none;text-align:center;margin:20px auto 0;max-width:480px}
+#flow li{position:relative;padding:10px;background:var(--white);border:1px solid var(--line);border-radius:10px;font-size:15px;animation:rise .35s ease-out backwards;animation-delay:calc(var(--step)*.2s)}
+#flow li+li{margin-top:30px}
+#flow li+li:before{content:'↓';position:absolute;bottom:100%;left:50%;height:31px;color:var(--teal);font-size:19px}
+#flow li:nth-child(2){background:#12354a;color:white}
+#assignment{border-radius:18px;background:#0b2035;color:white;padding:clamp(16px,3vw,32px);margin:26px 0 38px;--indent:115px}
+#assignment label,#assignment small,#assignment p{font-size:14px;color:#c7d8e9;display:block}
+#job{width:100%;margin:6px 0 10px;padding:12px;background:#173650;color:white;font:600 16px var(--f);border:1px solid #6792ac;border-radius:8px}
+#people button{background:#122c44;color:white;padding:13px 10px;display:grid;gap:6px;text-align:left;border:1px solid #49627c;border-radius:10px;cursor:pointer;font:14px var(--f);overflow-wrap:anywhere}
+#people button b{font-size:17px}
+#people button:disabled{color:#b5c5d6;cursor:not-allowed;background:#102338}
+#people button[aria-pressed=true]{border-color:var(--mint);background:#144144;box-shadow:inset 0 0 0 1px var(--mint)}
+#people button:enabled:hover{border-color:var(--mint)}
+#delivery{font-size:21px}
+#assignmentChart{margin-top:18px}
+.slot{display:grid;grid-template-columns:var(--indent) 1fr;align-items:center;font-size:14px}
+.slot div{height:36px;position:relative;background:repeating-linear-gradient(90deg,#ffffff22 0 1px,transparent 1px 8.33333%);border-right:1px solid #ffffff25}
+.slot i{position:absolute;top:8px;line-height:20px;color:#071322;font-style:normal;text-align:center;border-radius:4px;animation:draw .35s;transform-origin:left}
+.slot em{position:absolute;height:100%;border-left:1px dashed white}
+.ruler{display:flex;justify-content:space-between;margin:4px 0 15px var(--indent);font:12px monospace;color:#c7d8e9}
+@media(max-width:1100px){.abilities{grid-template-columns:1fr 1fr}}
+@media(max-width:640px),(min-width:981px) and (max-width:1060px){#people,.abilities{grid-template-columns:1fr}#assignment{--indent:88px}.slot{font-size:12px}#people button{gap:3px}#engine h3{overflow-wrap:anywhere}}
 </style>
 <link rel="canonical" href="https://fransanchezpm.github.io/">
 <meta property="og:url" content="https://fransanchezpm.github.io/">
@@ -425,7 +456,7 @@ main{counter-reset:section}
   <section class="block" id="proyectos">
     <div class="sec-grid">
       <h2 class="sec" data-i18n="proj_t">Casos y proyectos</h2>
-      <div>
+      <div><article id="engine"></article><section id="assignment"></section>
         <div class="proj"><details open>
           <summary><div><h3 data-i18n="pr3t">Planificación de software y alertas en Jira</h3><p data-i18n="pr3s">Uso interno, 2026</p></div><span class="tog" aria-hidden="true"></span></summary>
           <div class="body">
@@ -652,7 +683,7 @@ function setLang(l){
  document.getElementById("cvlink").href=cv;document.getElementById("cvlink2").href=cv;document.querySelector("#dock").href=cv;
  document.title=l==="es"?"Fran Sánchez Peña · Technical Project Manager":"Fran Sánchez Peña · Technical Project Manager";
  try{localStorage.setItem("lang",l)}catch(e){}
- renderGantt();drawLab();
+ renderGantt();drawLab();renderEngine();
 }
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 let rz,previousWidth=innerWidth;
@@ -744,6 +775,48 @@ addEventListener('resize',measure);
 const layoutObserver=new ResizeObserver(measure);
 document.querySelectorAll('main,main section,header.top').forEach(section=>layoutObserver.observe(section));
 document.fonts.ready.then(measure);
+const profiles=[
+ {id:'ENG-01',level:[4,2,3],free:4},
+ {id:'ENG-02',level:[3,4,2],free:1},
+ {id:'ENG-03',level:[2,3,4],free:2}
+];
+const jobs=[{min:3,ready:1,days:5,due:8},{min:3,ready:2,days:4,due:8},{min:3,ready:1,days:3,due:7}];
+let jobIndex=0,chosen=0;
+function planAssignment(){
+ const job=jobs[jobIndex];
+ const rows=profiles.map((p,i)=>{
+  const start=Math.max(job.ready,p.free),end=start+job.days+2;
+  return {...p,i,start,end,skill:p.level[jobIndex],ok:p.level[jobIndex]>=job.min};
+ });
+ const best=rows.filter(r=>r.ok).sort((a,b)=>a.end-b.end||b.skill-a.skill)[0];
+ const pick=rows[chosen];
+ el('require').textContent=tr('Nivel mínimo 3/4 · Dependencia resuelta en D','Level 3/4 required · Dependency cleared on D')+job.ready+tr(' · Objetivo D',' · Target D')+job.due;
+ el('people').innerHTML=rows.map(r=>'<button type="button" data-person="'+r.i+'" aria-pressed="'+(chosen===r.i)+'" '+(r.ok?'':'disabled')+'><b>'+r.id+'</b><span>'+tr('Nivel ','Level ')+r.skill+'/4 · '+tr('Libre en D','Free on D')+r.free+'</span><strong>'+(r.ok?(r.i===best.i?tr('Recomendado','Recommended'):tr('Alternativa','Alternative'))+' · D'+r.end:tr('Nivel insuficiente','Below threshold'))+'</strong></button>').join('');
+ const late=pick.end-job.due;
+ el('delivery').textContent=pick.id+' → D'+pick.end+' · '+(late>0?tr('Retraso de ','Late by ')+late+tr(late===1?' día':' días',late===1?' day':' days'):tr('En plazo','On time'));
+ el('delivery').style.color=late>0?'#ffc38e':'var(--mint)';
+ el('assignmentChart').innerHTML=[[tr('Dependencia','Dependency'),0,job.ready],[tr('Desarrollo','Development'),pick.start,job.days],[tr('Validación','Validation'),pick.start+job.days,2]].map(([label,start,length],i)=>'<div class="slot"><span>'+label+'</span><div><i style="left:'+start/12*100+'%;width:'+length/12*100+'%;background:'+['#c6baff','#85caff','#68f2cf'][i]+'">'+length+'</i><em style="left:'+job.due/12*100+'%"></em></div></div>').join('');
+ el('explain').textContent=tr('La primera entrega viable es D','Earliest feasible delivery is D')+best.end+tr(' con ',' with ')+best.id+'. '+(pick.end===best.end&&pick.i!==best.i?tr('Ambos entregan el mismo día. El nivel técnico desempata.','Both deliver on the same day. Skill level breaks the tie.'):pick.i===best.i?tr('Cumple el nivel exigido y puede empezar en D','Meets the skill requirement and can start on D')+best.start+'.':tr('Cambiar a esa persona adelantaría la entrega ','Switching to that engineer would bring delivery forward by ')+(pick.end-best.end)+tr(pick.end-best.end===1?' día.':' días.',pick.end-best.end===1?' day.':' days.'));
+}
+function renderEngine(){
+ const t=tr;
+ const functions=[
+ [t('Asignación de recursos','Resource allocation'),t('Sugiere candidatos según su disponibilidad y las necesidades de cada fase.','Suggests candidates based on availability and phase requirements.')],
+ [t('Competencias técnicas','Skills-based planning'),t('Cruza los requisitos de la tarea con una matriz de niveles del 0 al 4.','Matches task requirements against a 0–4 skills matrix.')],
+ [t('Gestión de cambios','Change management'),t('Agrupa peticiones de fechas, prioridades, horas y asignaciones en una cola.','Queues changes to dates, priorities, hours and assignments.')],
+ [t('Simulación','Scenario planning'),t('Al mover un bloque del Gantt se propone una nueva fecha mínima de inicio.','Dragging a Gantt bar proposes a new earliest start date.')],
+ [t('Validación automática','Automated validation'),t('El motor comprueba las restricciones antes de fijar las fechas.','The engine checks constraints before confirming dates.')],
+ [t('Versiones del plan','Plan versioning'),t('Cada lote confirmado genera una nueva versión de la planificación.','Each confirmed batch produces a new schedule version.')]
+ ];
+ const steps=[t('Cambios, competencias, disponibilidad y dependencias','Changes, skills, availability and dependencies'),t('Motor de planificación','Scheduling engine'),t('Comparación de escenarios','Scenario comparison'),t('Validación automática','Automated validation'),t('Nueva versión y Gantt actualizado','New version and updated Gantt')];
+ el('engine').innerHTML='<div class="eyebrow">'+t('Proyecto destacado · Software','Featured project · Software')+'</div><h3>Engineering Planning Engine</h3><p>'+t('Diseñé y desarrollé por mi cuenta, con ayuda de Claude, un planificador de software en un día. El motor compara asignaciones según competencias, disponibilidad y dependencias para minimizar los retrasos. Otros responsables de proyecto también lo utilizan.','I designed and built a software scheduler independently in one day with help from Claude. It compares assignments against skills, availability and dependencies to minimize delays. Other project managers use it too.')+'</p><p>'+t('El planificador funciona de forma independiente. La integración con Jira y BigPicture es una posible ampliación. Las alertas de Jira pertenecen a otra herramienta.','The scheduler runs independently. Jira and BigPicture integration is a potential extension. A separate tool handles Jira alerts.')+'</p><div class="abilities">'+functions.map(([a,b],i)=>'<div><small>0'+(i+1)+'</small><h4>'+a+'</h4><p>'+b+'</p></div>').join('')+'</div><details id="flow"><summary>'+t('Cómo se genera una nueva versión del plan','How a new plan version is generated')+'</summary><ol>'+steps.map((x,i)=>'<li style="--step:'+i+'">'+x+'</li>').join('')+'</ol></details><a href="#assignment">'+t('Probar la asignación de recursos ↓','Try resource allocation ↓')+'</a>';
+ el('assignment').innerHTML='<div class="cap">'+t('Demo independiente · Datos ficticios','Independent demo · Fictional data')+'</div><h3>'+t('¿A quién asignarías la tarea?','Who would you assign?')+'</h3><label for="job">'+t('Tarea de desarrollo','Development task')+'</label><select id="job">'+[t('Controlador de sensores','Sensor driver'),t('Interfaz de comunicaciones','Communications interface'),t('Registro de eventos','Event logging')].map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')+'</select><p id="require"></p><div id="people"></div><div aria-live="polite"><h4 id="delivery"></h4><p id="explain"></p></div><div id="assignmentChart" aria-hidden="true"></div><div class="ruler" aria-hidden="true">D0<span>D3</span><span>D6</span><span>D9</span>D12</div><small>'+t('Días laborables desde D0. La línea marca la fecha objetivo. El desarrollo empieza cuando la dependencia está resuelta y la persona está disponible. La validación dura dos días. La demo prioriza la entrega viable más temprana.','Working days from D0. The line marks the target. Development starts once the dependency clears and the engineer is available. Validation takes two days. The demo favors the earliest feasible delivery.')+'</small>';
+ el('job').value=jobIndex;
+ el('job').onchange=e=>{jobIndex=Number(e.target.value);chosen=profiles.findIndex(p=>p.level[jobIndex]>=jobs[jobIndex].min);planAssignment()};
+ el('people').onclick=e=>{const btn=e.target.closest('button');if(!btn||btn.disabled)return;chosen=Number(btn.dataset.person);planAssignment();el('people').children[chosen].focus({preventScroll:true})};
+ planAssignment();
+}
+
 setLang(init);
 const menu=document.querySelector('#menu'), links=document.querySelector('#destinations');
 function toggleMenu(open){
