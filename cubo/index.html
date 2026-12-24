@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUBO | Smart Retail Management</title>
+<meta property="og:title" content="CUBO | Smart Retail Management">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Explore eight sample shops and see how CUBO recommends what to order, when to order it and how much it will cost.">
+<meta property="og:url" content="https://fransanchezpm.github.io/cubo/">
+<meta property="og:site_name" content="Fran Sánchez Peña">
+<meta property="og:image" content="https://fransanchezpm.github.io/cubo/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="CUBO | Smart Retail Management">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CUBO | Smart Retail Management">
+<meta name="twitter:description" content="Explore eight sample shops and see how CUBO recommends what to order, when to order it and how much it will cost.">
+<meta name="twitter:image" content="https://fransanchezpm.github.io/cubo/cover.jpg">
+<meta name="description" content="Explore eight sample shops and see how CUBO recommends what to order, when to order it and how much it will cost.">
+<link rel="canonical" href="https://fransanchezpm.github.io/cubo/"><link rel="icon" href="../assets/simbolo.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project-case.css">
+</head><body style="--accent:#ffbf47">
+<header><nav><a href="../"><strong>FSP</strong> Fran Sánchez Peña</a><button type="button" aria-label="English">EN</button></nav></header>
+<main><section><div class="hero"><div><small><span lang="es">Proyecto personal · Prototipo funcional</span><span lang="en">Personal project · Working prototype</span></small><h1>CUBO</h1><p><span lang="es">¿Qué necesito pedir hoy y cuánto me va a costar? Desarrollé CUBO para que un pequeño comercio pueda responder a ambas preguntas desde un mismo panel.</span><span lang="en">What do I need to order today and how much will it cost? I built CUBO so small retailers can answer both questions from one dashboard.</span></p>
+<a class="cta" href="https://cubo.fransanchezprojects.workers.dev/"><span lang="es">Abrir CUBO</span><span lang="en">Open CUBO</span> ↗</a><aside><span lang="es">8 tiendas ficticias · Demo en español</span><span lang="en">8 fictional shops · Demo in Spanish</span></aside></div>
+<img src="cover.jpg" width="1200" height="630" alt="CUBO | Smart Retail Management"></div></section>
+<article><h2><span lang="es">Un pedido de 68 € en tres pasos</span><span lang="en">A €68 order in three steps</span></h2><ol><li><b>01</b><p><span lang="es">En la papelería de ejemplo quedan 3 paquetes de folios. A 2 paquetes al día, se agotarán en un día y medio. El proveedor tarda 2 días.</span><span lang="en">The sample stationery shop has 3 packs of paper left. At 2 packs a day, they will run out in a day and a half. Delivery takes 2 days.</span></p></li><li><b>02</b><p><span lang="es">CUBO calcula cuándo reponer y cuánto comprar. Para volver al objetivo de 20 paquetes, propone pedir 17 a 4 € cada uno.</span><span lang="en">CUBO calculates when to reorder and how much to buy. To reach the target of 20 packs, it suggests ordering 17 at €4 each.</span></p></li><li><b>03</b><p><span lang="es">El comerciante puede revisar el cálculo, preparar el pedido y consultar la previsión de caja. El envío al proveedor queda en sus manos.</span><span lang="en">The retailer can review the calculation, prepare a draft order and check the cash flow forecast. The retailer decides whether to send the order.</span></p></li></ol><p><span lang="es">Diseñé el flujo de compra e implementé la importación de catálogos Excel y CSV, las recomendaciones y los informes PDF. El prototipo aún no está conectado a un TPV.</span><span lang="en">I designed the purchasing workflow and implemented Excel and CSV catalogue imports, replenishment recommendations and PDF reports. The prototype is not yet connected to a point-of-sale system.</span></p><a href="https://cubo.fransanchezprojects.workers.dev/?ejemplo=papeleria"><span lang="es">Probar la papelería</span><span lang="en">Try the stationery shop</span> ↗</a></article></main>
+<footer><a href="../">← Portfolio</a><a href="../planner/"><span lang="es">Planificador de ingeniería</span><span lang="en">Engineering planner</span> →</a></footer>
+<script>
+const button=document.querySelector('button');
+function language(l){
+ document.documentElement.lang=l;
+ button.textContent=l==='es'?'EN':'ES';
+ button.setAttribute('aria-label',l==='es'?'English':'Español');
+}
+let pref=navigator.language.startsWith('es')?'es':'en';
+try{pref=localStorage.getItem('lang')||pref}catch{}
+language(pref==='es'?'es':'en');
+button.onclick=()=>language(document.documentElement.lang==='es'?'en':'es');
+</script></body></html>

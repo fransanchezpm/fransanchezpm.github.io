@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering Planning Automation | 95% Less Replanning Time</title>
+<meta property="og:title" content="Engineering Planning Automation | 95% Less Replanning Time">
+<meta property="og:type" content="website">
+<meta property="og:description" content="I built a tool that cut my weekly replanning time from about 20 hours to one. Explore five engineering scenarios with fictional data.">
+<meta property="og:url" content="https://fransanchezpm.github.io/planner/">
+<meta property="og:site_name" content="Fran Sánchez Peña">
+<meta property="og:image" content="https://fransanchezpm.github.io/planner/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Engineering Planning Automation | 95% Less Replanning Time">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Engineering Planning Automation | 95% Less Replanning Time">
+<meta name="twitter:description" content="I built a tool that cut my weekly replanning time from about 20 hours to one. Explore five engineering scenarios with fictional data.">
+<meta name="twitter:image" content="https://fransanchezpm.github.io/planner/cover.jpg">
+<meta name="description" content="I built a tool that cut my weekly replanning time from about 20 hours to one. Explore five engineering scenarios with fictional data.">
+<link rel="canonical" href="https://fransanchezpm.github.io/planner/"><link rel="icon" href="../assets/simbolo.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project-case.css">
+</head><body style="--accent:#68f2cf">
+<header><nav><a href="../"><strong>FSP</strong> Fran Sánchez Peña</a><button type="button" aria-label="English">EN</button></nav></header>
+<main><section><div class="hero"><div><small><span lang="es">Automatización · Planificación de software</span><span lang="en">Automation · Software planning</span></small><h1><span lang="es">De 20 horas a una</span><span lang="en">From 20 hours to one</span></h1><p><span lang="es">Automaticé la replanificación de software y reduje aproximadamente un 95 % el tiempo que le dedicaba cada semana. Otros responsables de proyecto también utilizan la herramienta.</span><span lang="en">I automated software rescheduling and cut my weekly replanning time by about 95%. Other project managers now use the tool too.</span></p>
+<a class="cta" href="../#lab"><span lang="es">Probar el simulador</span><span lang="en">Try the simulator</span> ↗</a><aside><span lang="es">5 escenarios · Datos ficticios</span><span lang="en">5 scenarios · Fictional data</span></aside></div>
+<img src="cover.jpg" width="1200" height="630" alt="Engineering Planning Automation | 95% Less Replanning Time"></div></section>
+<article><h2><span lang="es">Cuando una revisión bloquea el proyecto</span><span lang="en">When a review blocks delivery</span></h2><ol><li><b>01</b><p><span lang="es">Si la única persona que puede revisar un diseño está ocupada, el equipo no puede empezar la siguiente fase. Cada cambio obliga a revisar las fechas de las tareas dependientes.</span><span lang="en">When the only qualified reviewer is busy, the next phase cannot start. Each change means revisiting dates for every dependent task.</span></p></li><li><b>02</b><p><span lang="es">Diseñé y desarrollé el planificador en un día con ayuda de Claude. El motor compara asignaciones según competencias, disponibilidad y dependencias para minimizar retrasos.</span><span lang="en">I designed and built the planner in one day with help from Claude. It compares assignments against skills, availability and dependencies to minimise delays.</span></p></li><li><b>03</b><p><span lang="es">Ahora puedo comparar alternativas antes de cambiar el plan. El simulador público ilustra estas decisiones sin exponer información interna.</span><span lang="en">I can now compare alternatives before changing the schedule. The public simulator illustrates these decisions using fictional examples.</span></p></li></ol><p><span lang="es">Las 20 horas iniciales y la hora actual son estimaciones de mi propia semana de trabajo. El planificador funciona de forma independiente, sin conexión directa a Jira ni a BigPicture.</span><span lang="en">The before and after figures are estimates of my own weekly workload. The planner runs independently, without a direct connection to Jira or BigPicture.</span></p><a href="../#engine"><span lang="es">Ver el caso en el portfolio</span><span lang="en">View the portfolio case study</span> ↗</a></article></main>
+<footer><a href="../">← Portfolio</a><a href="../cubo/">CUBO →</a></footer>
+<script>
+const button=document.querySelector('button');
+function language(l){
+ document.documentElement.lang=l;
+ button.textContent=l==='es'?'EN':'ES';
+ button.setAttribute('aria-label',l==='es'?'English':'Español');
+}
+let pref=navigator.language.startsWith('es')?'es':'en';
+try{pref=localStorage.getItem('lang')||pref}catch{}
+language(pref==='es'?'es':'en');
+button.onclick=()=>language(document.documentElement.lang==='es'?'en':'es');
+</script></body></html>
